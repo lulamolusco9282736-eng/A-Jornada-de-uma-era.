@@ -1,0 +1,2807 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modo Carreira — Batalha de Rima</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ["Inter", "sans-serif"],
+            display: ["Cinzel", "serif"],
+            mono: ["JetBrains Mono", "monospace"]
+          },
+          colors: {
+            streetbg: "#160e24",
+            streetcard: "#211536",
+            streetpanel: "#2c1c47",
+            streetborder: "#462e6e",
+            gold: "#f59e0b",
+            goldlight: "#fcd34d",
+            neoncyan: "#22d3ee",
+            streetcoral: "#fb7185"
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .freestyle-stage-bg {
+      background:
+        radial-gradient(circle at 12% 14%, rgba(245, 158, 11, 0.28), transparent 40%),
+        radial-gradient(circle at 86% 18%, rgba(236, 72, 153, 0.25), transparent 42%),
+        radial-gradient(circle at 50% 88%, rgba(34, 211, 238, 0.20), transparent 48%),
+        linear-gradient(155deg, #1a102b 0%, #24153d 48%, #160e24 100%);
+    }
+
+    .cypher-banner {
+      background:
+        radial-gradient(circle at 10% 25%, rgba(251, 113, 133, 0.34), transparent 44%),
+        radial-gradient(circle at 88% 30%, rgba(245, 158, 11, 0.32), transparent 45%),
+        radial-gradient(circle at 50% 95%, rgba(34, 211, 238, 0.24), transparent 52%),
+        linear-gradient(125deg, #2d1847 0%, #221338 55%, #361938 100%);
+    }
+
+    .emblem-ring {
+      background: conic-gradient(from 135deg, #f59e0b, #fb7185, #22d3ee, #a855f7, #fcd34d, #f59e0b);
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #180f29;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #4b3275;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #67469e;
+    }
+  </style>
+</head>
+<body class="freestyle-stage-bg text-slate-100 font-sans min-h-screen antialiased selection:bg-gold selection:text-streetbg">
+
+  <!-- ==================== TELA 1: CRIAÇÃO DE PERSONAGEM ==================== -->
+  <section id="setup-screen" class="min-h-screen flex items-center justify-center px-4 py-8">
+    <div class="w-full max-w-4xl bg-streetcard/95 border border-streetborder rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6">
+      <div class="cypher-banner border border-streetborder/90 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-center gap-5">
+        <div class="emblem-ring p-[3px] rounded-full shrink-0 shadow-lg shadow-amber-500/25">
+          <div class="w-20 h-20 rounded-full bg-streetbg flex flex-col items-center justify-center border border-white/15">
+            <svg class="w-7 h-7 text-gold mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+              <line x1="12" x2="12" y1="19" y2="22" />
+            </svg>
+            <span class="font-mono text-[10px] font-bold tracking-widest text-goldlight">CYPHER</span>
+          </div>
+        </div>
+
+        <div class="text-center sm:text-left space-y-1.5">
+          <h1 class="font-display text-2xl sm:text-3xl font-black tracking-wide text-goldlight uppercase leading-tight">
+            MODO CARREIRA — BATALHA DE RIMA
+          </h1>
+          <p class="font-display text-xs sm:text-sm font-bold tracking-wider text-amber-100/95 uppercase">
+            CRIE SUA VIDA DENTRO DAS BATALHAS, PODENDO ATÉ MESMO SUPERAR LENDAS DO FREESTYLE
+          </p>
+          <p class="text-[11px] sm:text-xs text-slate-200/90 pt-0.5">
+            210+ MCs Ativos • Pontos da Liga Só em Batalhas Famosas/Underground Famosa • Premiação Mensal Top 5 • Fechar Dupla (2.000 EXP + R$ 1.000) • BDA Trio (Julho) • CPBMC (Outubro) • Estadual (Novembro) • Nacional BH 32 MCs (Dezembro)
+          </p>
+        </div>
+      </div>
+
+      <form id="career-form" onsubmit="handleCreateCareer(event)" class="space-y-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <div>
+            <label for="input-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-200 mb-1.5">
+              Seu Nome
+            </label>
+            <input
+              id="input-name"
+              type="text"
+              required
+              placeholder="Ex: Lucas"
+              class="w-full px-4 py-3 rounded-xl bg-streetpanel border border-streetborder text-white placeholder-slate-400 focus:outline-none focus:border-gold text-sm"
+            />
+          </div>
+
+          <div>
+            <label for="input-vulgo" class="block text-xs font-semibold uppercase tracking-wider text-slate-200 mb-1.5">
+              Seu Vulgo de MC
+            </label>
+            <input
+              id="input-vulgo"
+              type="text"
+              required
+              placeholder="Ex: MC Raiz"
+              class="w-full px-4 py-3 rounded-xl bg-streetpanel border border-streetborder text-white placeholder-slate-400 focus:outline-none focus:border-gold text-sm"
+            />
+          </div>
+
+          <div>
+            <label for="input-age" class="block text-xs font-semibold uppercase tracking-wider text-slate-200 mb-1.5">
+              Idade (14 a 23)
+            </label>
+            <input
+              id="input-age"
+              type="number"
+              min="14"
+              max="23"
+              required
+              placeholder="16"
+              class="w-full px-4 py-3 rounded-xl bg-streetpanel border border-streetborder text-white placeholder-slate-400 focus:outline-none focus:border-gold text-sm"
+            />
+          </div>
+
+          <div>
+            <label for="input-city" class="block text-xs font-semibold uppercase tracking-wider text-slate-200 mb-1.5">
+              Sua Cidade
+            </label>
+            <input
+              id="input-city"
+              type="text"
+              required
+              value="Bauru"
+              placeholder="Ex: Bauru"
+              class="w-full px-4 py-3 rounded-xl bg-streetpanel border border-streetborder text-white placeholder-slate-400 focus:outline-none focus:border-gold text-sm"
+            />
+          </div>
+
+          <div>
+            <label for="input-state" class="block text-xs font-semibold uppercase tracking-wider text-slate-200 mb-1.5">
+              Estado (UF)
+            </label>
+            <select
+              id="input-state"
+              required
+              class="w-full px-4 py-3 rounded-xl bg-streetpanel border border-streetborder text-white focus:outline-none focus:border-gold text-sm"
+            >
+              <option value="AC">Acre (AC)</option>
+              <option value="AL">Alagoas (AL)</option>
+              <option value="AP">Amapá (AP)</option>
+              <option value="AM">Amazonas (AM)</option>
+              <option value="BA">Bahia (BA)</option>
+              <option value="CE">Ceará (CE)</option>
+              <option value="DF">Distrito Federal (DF)</option>
+              <option value="ES">Espírito Santo (ES)</option>
+              <option value="GO">Goiás (GO)</option>
+              <option value="MA">Maranhão (MA)</option>
+              <option value="MT">Mato Grosso (MT)</option>
+              <option value="MS">Mato Grosso do Sul (MS)</option>
+              <option value="MG">Minas Gerais (MG)</option>
+              <option value="PA">Pará (PA)</option>
+              <option value="PB">Paraíba (PB)</option>
+              <option value="PR">Paraná (PR)</option>
+              <option value="PE">Pernambuco (PE)</option>
+              <option value="PI">Piauí (PI)</option>
+              <option value="RJ">Rio de Janeiro (RJ)</option>
+              <option value="RN">Rio Grande do Norte (RN)</option>
+              <option value="RS">Rio Grande do Sul (RS)</option>
+              <option value="RO">Rondônia (RO)</option>
+              <option value="RR">Roraima (RR)</option>
+              <option value="SC">Santa Catarina (SC)</option>
+              <option value="SP" selected>São Paulo (SP)</option>
+              <option value="SE">Sergipe (SE)</option>
+              <option value="TO">Tocantins (TO)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+            <label class="block text-xs font-bold uppercase tracking-wider text-goldlight">
+              Escolha sua Inspiração Inicial (pontos iniciais aleatórios dentro do estilo escolhido)
+            </label>
+            <span id="retired-careers-counter" class="text-xs font-mono text-neoncyan">
+              Carreiras aposentadas: 0 / 2 para Emicida
+            </span>
+          </div>
+
+          <div id="inspiration-options" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-between gap-3 pt-1">
+          <div class="flex flex-wrap gap-2.5">
+            <button
+              type="button"
+              onclick="openSetupLigaModal()"
+              class="px-5 py-3.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-goldlight border border-gold/60 font-extrabold text-sm transition cursor-pointer"
+            >
+              🏆 Ranking Liga Central (105 MCs)
+            </button>
+
+            <button
+              type="button"
+              onclick="openSavedCareersModal()"
+              class="px-5 py-3.5 rounded-xl bg-streetpanel hover:bg-streetborder/70 text-slate-200 border border-streetborder font-semibold text-sm transition cursor-pointer"
+            >
+              Carreiras Salvas (<span id="setup-saved-count">0</span>)
+            </button>
+          </div>
+
+          <button
+            type="submit"
+            class="flex-1 sm:flex-initial px-8 py-3.5 rounded-xl bg-gold hover:bg-goldlight active:scale-[0.99] text-streetbg font-extrabold text-sm tracking-wide shadow-lg shadow-gold/25 transition cursor-pointer"
+          >
+            Começar Carreira
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ==================== TELA 2: MODO CARREIRA ==================== -->
+  <div id="career-screen" class="hidden min-h-screen pb-14">
+    <header class="sticky top-0 z-30 bg-streetbg/95 backdrop-blur-md border-b border-streetborder">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2.5 sm:gap-4">
+          <div class="px-3 py-1.5 rounded-xl bg-streetpanel border border-streetborder">
+            <span class="text-[11px] uppercase tracking-wider text-slate-300 block">MC</span>
+            <span id="hud-vulgo" class="text-sm font-extrabold text-white">—</span>
+            <span id="hud-location" class="text-[11px] text-slate-300 ml-1">—</span>
+          </div>
+
+          <div class="px-3 py-1.5 rounded-xl bg-streetpanel border border-streetborder">
+            <span class="text-[11px] uppercase tracking-wider text-slate-300 block">Experiência</span>
+            <span id="hud-xp" class="font-mono text-sm font-bold text-goldlight">0 EXP</span>
+          </div>
+
+          <div class="px-3 py-1.5 rounded-xl bg-streetpanel border border-streetborder">
+            <span class="text-[11px] uppercase tracking-wider text-slate-300 block">Saldo</span>
+            <span id="hud-money" class="font-mono text-sm font-bold text-emerald-400">R$ 0,00</span>
+          </div>
+
+          <div class="px-3 py-1.5 rounded-xl bg-streetpanel border border-streetborder">
+            <span class="text-[11px] uppercase tracking-wider text-slate-300 block">Liga Central</span>
+            <span id="hud-liga" class="font-mono text-sm font-bold text-neoncyan">0 pts (Fora Top 105)</span>
+          </div>
+
+          <div class="px-3 py-1.5 rounded-xl bg-streetpanel border border-streetborder">
+            <span class="text-[11px] uppercase tracking-wider text-slate-300 block">Calendário</span>
+            <span id="hud-calendar" class="font-mono text-sm font-bold text-white">01/01/2027</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onclick="openLigaRankingModal()"
+            class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-500/25 to-cyan-500/25 hover:from-amber-500/35 hover:to-cyan-500/35 text-goldlight border border-gold/60 text-xs font-extrabold transition cursor-pointer"
+          >
+            🏆 Ranking Liga Central
+          </button>
+
+          <button
+            type="button"
+            onclick="openRetireModal()"
+            class="px-3 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 border border-rose-500/45 text-xs font-bold transition cursor-pointer"
+          >
+            Aposentar
+          </button>
+
+          <button
+            type="button"
+            onclick="openSavedCareersModal()"
+            class="px-3 py-2 rounded-xl bg-streetpanel hover:bg-streetborder/70 text-slate-200 border border-streetborder text-xs font-bold transition cursor-pointer"
+          >
+            Salvas (<span id="header-saved-count">0</span>)
+          </button>
+
+          <button
+            type="button"
+            onclick="resetToSetup()"
+            class="px-3 py-2 rounded-xl bg-streetpanel hover:bg-rose-500/20 text-slate-200 hover:text-rose-200 border border-streetborder text-xs font-bold transition cursor-pointer"
+          >
+            Nova Carreira
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 space-y-6">
+      <section class="cypher-banner border border-streetborder rounded-3xl p-5 sm:p-6 shadow-xl">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="day-weekday" class="text-xs font-mono uppercase tracking-wider text-gold font-bold">
+                Sexta-feira
+              </span>
+              <span class="text-slate-400">•</span>
+              <span id="day-season-tag" class="text-xs text-slate-200">Temporada 2027</span>
+              <span class="text-slate-400">•</span>
+              <span id="day-insp-tag" class="text-xs text-neoncyan font-semibold">Inspiração: —</span>
+              <span class="text-slate-400">•</span>
+              <span id="day-partner-tag" class="text-xs text-emerald-300 font-semibold">Parceiro Fixo: Nenhum</span>
+            </div>
+            <h2 id="day-title" class="text-lg sm:text-xl font-black text-white">
+              Calendário da Cena &amp; Rota do Nacional
+            </h2>
+            <p id="day-description" class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+              Sem batalha no domingo (batalhas na semana e no sábado; Torre e Leste só no sábado) • Julho: Aniversário da BDA Trio • Outubro: Seletiva/Regional • Novembro: Estadual • Dezembro: Nacional BH (32 MCs).
+            </p>
+            <div class="pt-1 flex flex-wrap items-center gap-2">
+              <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1.5 rounded-xl bg-black/30 border border-gold/40 text-[11px] text-amber-100">
+                <span class="font-mono font-extrabold text-gold uppercase">Regras da Cena:</span>
+                <span>
+                  Batalhas famosas exigem <strong>50+ em algum atributo</strong> + EXP/fama. Cada estado só tem batalhas e estaduais do próprio estado!
+                </span>
+              </div>
+              <button
+                type="button"
+                onclick="openLigaRankingModal()"
+                class="px-3 py-1.5 rounded-xl bg-gold/20 hover:bg-gold/30 border border-gold/50 text-[11px] font-extrabold text-goldlight transition cursor-pointer"
+              >
+                Ver Todos os 105 MCs na Liga Central →
+              </button>
+            </div>
+            <div id="nacional-qualified-banner" class="hidden pt-2">
+              <div class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-amber-500/25 via-pink-500/20 to-cyan-400/20 border border-gold text-goldlight font-display text-xs sm:text-sm font-black tracking-wide uppercase">
+                🏆 PARABÉNS ESTÁ CLASSIFICADO AO NACIONAL DE <span id="nacional-qualified-year">2027</span>!
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 shrink-0">
+            <button
+              id="btn-close-duo"
+              type="button"
+              onclick="openCloseDuoModal()"
+              class="py-4 px-4 rounded-2xl bg-streetpanel hover:bg-streetborder/80 active:scale-[0.99] text-pink-300 border border-pink-400/50 font-black text-xs sm:text-sm tracking-wide transition cursor-pointer"
+            >
+              Fechar Dupla (2.000 EXP • R$ 1.000)
+            </button>
+
+            <button
+              id="btn-travel-state"
+              type="button"
+              onclick="openTravelModal()"
+              class="py-4 px-4 rounded-2xl bg-streetpanel hover:bg-streetborder/80 active:scale-[0.99] text-neoncyan border border-neoncyan/45 font-black text-xs sm:text-sm tracking-wide transition cursor-pointer"
+            >
+              Viajar de Estado
+            </button>
+
+            <button
+              id="btn-train-action"
+              type="button"
+              onclick="doTraining()"
+              class="py-4 px-5 rounded-2xl bg-streetpanel hover:bg-streetborder/80 active:scale-[0.99] text-gold border border-gold/50 font-black text-xs sm:text-sm tracking-wide transition cursor-pointer"
+            >
+              Treino (200 EXP • R$ 50)
+            </button>
+
+            <button
+              id="btn-simulate-day"
+              type="button"
+              onclick="simulateDay()"
+              class="py-4 px-7 rounded-2xl bg-gold hover:bg-goldlight active:scale-[0.99] text-streetbg font-black text-sm sm:text-base tracking-wide shadow-lg shadow-gold/25 transition cursor-pointer"
+            >
+              Simular o Dia
+            </button>
+          </div>
+        </div>
+
+        <!-- Oportunidade de Batalha Encontrada no Dia -->
+        <div id="battle-opportunity-box" class="hidden mt-5 pt-5 border-t border-streetborder/80">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-streetpanel/95 border border-gold/45 rounded-2xl p-4">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="opp-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase bg-gold/20 text-goldlight">
+                  Batalha Underground
+                </span>
+                <span id="opp-bracket-info" class="text-xs font-mono text-neoncyan">Chave de 8 MCs</span>
+                <span id="opp-prize-info" class="text-xs font-mono text-emerald-400">Premiação: R$ 80</span>
+              </div>
+              <h3 id="opp-title" class="text-base sm:text-lg font-extrabold text-white">Roda da Praça</h3>
+              <p id="opp-desc" class="text-xs text-slate-200">
+                Informe seu vulgo para confirmar inscrição e disputar a chave completa.
+              </p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 shrink-0">
+              <input
+                id="battle-vulgo-input"
+                type="text"
+                placeholder="Digite seu vulgo..."
+                class="px-3.5 py-2.5 rounded-xl bg-streetcard border border-streetborder text-white placeholder-slate-400 focus:outline-none focus:border-gold text-sm"
+              />
+              <button
+                type="button"
+                onclick="enterBattleWithVulgo()"
+                class="px-5 py-2.5 rounded-xl bg-gold hover:bg-goldlight text-streetbg font-extrabold text-sm transition cursor-pointer"
+              >
+                Entrar na Batalha
+              </button>
+              <button
+                type="button"
+                onclick="skipBattleOpportunity()"
+                class="px-3.5 py-2.5 rounded-xl bg-streetcard hover:bg-streetborder/60 text-slate-200 border border-streetborder text-xs font-semibold transition cursor-pointer"
+              >
+                Passar
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Arena de Batalha -->
+        <div id="battle-arena-box" class="hidden mt-5 pt-5 border-t border-streetborder/80 space-y-4">
+          <div class="cypher-banner border border-gold/45 rounded-2xl p-4 sm:p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span id="arena-battle-name" class="text-xs font-mono uppercase tracking-wider text-gold font-bold">
+                  Batalha Underground
+                </span>
+                <h3 id="arena-stage-title" class="text-lg sm:text-xl font-black text-white">
+                  1ª Fase — Chave de 8 MCs
+                </h3>
+              </div>
+              <div class="text-right font-mono">
+                <span id="arena-score" class="text-sm font-bold text-emerald-400 block">Placar: 0 x 0</span>
+                <span id="arena-format-tag" class="text-[11px] text-slate-200">Melhor de 3 (2 vence)</span>
+              </div>
+            </div>
+
+            <!-- Fases genéricas da chave: nomes de oponentes só aparecem quando o jogador batalha contra eles -->
+            <div id="arena-bracket-strip" class="flex flex-wrap items-center gap-1.5 text-[11px] font-mono"></div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="p-3.5 rounded-xl bg-streetcard/90 border border-gold/40">
+                <span class="text-[11px] uppercase tracking-wider text-slate-300">Seu Lado na Chave</span>
+                <div id="arena-player-name" class="text-base font-extrabold text-white">MC</div>
+                <div id="arena-player-strong" class="text-xs text-goldlight font-semibold mt-0.5">
+                  Ponto mais forte: Punchline
+                </div>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-streetcard/90 border border-streetborder">
+                <span class="text-[11px] uppercase tracking-wider text-slate-300">Adversário Atual</span>
+                <div id="arena-opp-name" class="text-base font-extrabold text-white">MC Adversário</div>
+                <div id="arena-opp-strong" class="text-xs text-neoncyan font-semibold mt-0.5">
+                  Ponto mais forte: Flow
+                </div>
+              </div>
+            </div>
+
+            <div id="arena-round-log" class="bg-streetbg/90 border border-streetborder rounded-xl p-3.5 space-y-2 max-h-60 overflow-y-auto text-xs sm:text-sm">
+              <p class="text-slate-200">Clique em <strong>Simular Confronto</strong> para rodar o duelo desta fase da chave.</p>
+            </div>
+
+            <!-- 3º Round Decisivo em Batalha de Dupla (1x1) -->
+            <div id="duo-tiebreaker-box" class="hidden p-3.5 rounded-xl bg-streetcard border border-neoncyan/50 space-y-2">
+              <div class="text-xs font-bold text-neoncyan">
+                3º Round Decisivo em Dupla (Empate 1x1): escolha quem vai no 1v1 contra um MC da dupla adversária
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button
+                  id="btn-duo-pick-player"
+                  type="button"
+                  onclick="selectDuoThirdRoundFighter('player')"
+                  class="px-3.5 py-2 rounded-xl text-xs font-extrabold border transition cursor-pointer"
+                ></button>
+                <button
+                  id="btn-duo-pick-partner"
+                  type="button"
+                  onclick="selectDuoThirdRoundFighter('partner')"
+                  class="px-3.5 py-2 rounded-xl text-xs font-extrabold border transition cursor-pointer"
+                ></button>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+              <span id="arena-helper-hint" class="text-xs text-slate-200">
+                Twolala (2x0) garante +2 pts • Rima Fatality (exige domínio técnico e vantagem) garante +4 pts • Se errar a rima, veja quais atributos faltaram.
+              </span>
+              <button
+                id="btn-simulate-matchup"
+                type="button"
+                onclick="simulateCurrentMatchup()"
+                class="px-6 py-3 rounded-xl bg-gold hover:bg-goldlight text-streetbg font-black text-sm shadow-lg shadow-gold/20 transition cursor-pointer"
+              >
+                Simular Confronto
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <section class="lg:col-span-5 bg-streetcard/95 border border-streetborder rounded-3xl p-5 sm:p-6 space-y-4 shadow-xl">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-white">Atributos do MC</h2>
+              <p class="text-xs text-slate-300">
+                +4 pts por Fatality • +2 pts em Twolala (2x0) • Limite: 1.000
+              </p>
+            </div>
+            <span id="free-points-badge" class="px-3 py-1 rounded-full font-mono text-xs font-bold bg-gold/15 text-goldlight border border-gold/40">
+              0 pts livres
+            </span>
+          </div>
+
+          <div id="attributes-list" class="space-y-3"></div>
+        </section>
+
+        <section class="lg:col-span-7 bg-streetcard/95 border border-streetborder rounded-3xl p-5 sm:p-6 space-y-4 shadow-xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-streetborder pb-3">
+            <div class="flex flex-wrap gap-1.5">
+              <button
+                type="button"
+                data-tab="liga"
+                onclick="switchCareerTab('liga')"
+                class="career-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-gold text-streetbg cursor-pointer"
+              >
+                🏆 Liga Central
+              </button>
+              <button
+                type="button"
+                data-tab="whatsapp"
+                onclick="switchCareerTab('whatsapp')"
+                class="career-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-streetpanel text-slate-200 hover:text-white cursor-pointer"
+              >
+                WhatsApp (<span id="tab-wa-count">0</span>)
+              </button>
+              <button
+                type="button"
+                data-tab="social"
+                onclick="switchCareerTab('social')"
+                class="career-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-streetpanel text-slate-200 hover:text-white cursor-pointer"
+              >
+                Redes Sociais
+              </button>
+              <button
+                type="button"
+                data-tab="events"
+                onclick="switchCareerTab('events')"
+                class="career-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-streetpanel text-slate-200 hover:text-white cursor-pointer"
+              >
+                Nacional &amp; BDA
+              </button>
+              <button
+                type="button"
+                data-tab="feed"
+                onclick="switchCareerTab('feed')"
+                class="career-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-streetpanel text-slate-200 hover:text-white cursor-pointer"
+              >
+                Diário
+              </button>
+            </div>
+
+            <span id="social-followers-mini" class="font-mono text-xs text-pink-300 font-semibold">
+              0 seguidores
+            </span>
+          </div>
+
+          <div id="tab-panel-liga" class="space-y-3 max-h-[450px] overflow-y-auto pr-1"></div>
+          <div id="tab-panel-whatsapp" class="hidden space-y-3 max-h-[450px] overflow-y-auto pr-1"></div>
+          <div id="tab-panel-social" class="hidden space-y-3 max-h-[450px] overflow-y-auto pr-1"></div>
+          <div id="tab-panel-events" class="hidden space-y-3 max-h-[450px] overflow-y-auto pr-1"></div>
+          <div id="tab-panel-feed" class="hidden space-y-2.5 max-h-[450px] overflow-y-auto pr-1"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- ==================== MODAL: RANKING LIGA CENTRAL ==================== -->
+  <div id="liga-ranking-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-5xl bg-streetcard border border-gold/50 rounded-3xl p-6 space-y-4 shadow-2xl max-h-[88vh] flex flex-col">
+      <div class="flex items-center justify-between border-b border-streetborder pb-3">
+        <div>
+          <h3 class="text-lg sm:text-xl font-black text-goldlight">🏆 Liga Central de MC's — Ranking Oficial (2026)</h3>
+          <p class="text-xs text-slate-200">
+            Pontos válidos SOMENTE em Batalhas Famosas e Underground Famosas • Premiação Mensal Top 5: 1º R$ 5.000 • 2º R$ 2.000 • 3º R$ 1.000 • 4º R$ 700 • 5º R$ 500
+          </p>
+        </div>
+        <button type="button" onclick="closeLigaRankingModal()" class="text-slate-300 hover:text-white text-sm font-bold cursor-pointer">
+          Fechar
+        </button>
+      </div>
+      <div id="liga-modal-body" class="space-y-3 overflow-y-auto pr-1 text-xs sm:text-sm"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: FECHAR DUPLA (2.000 EXP) ==================== -->
+  <div id="duo-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-2xl bg-streetcard border border-streetborder rounded-3xl p-6 space-y-4 shadow-2xl max-h-[85vh] flex flex-col">
+      <div class="flex items-center justify-between border-b border-streetborder pb-3">
+        <div>
+          <h3 class="text-lg font-black text-white">Fechar Dupla com MC da Cena</h3>
+          <p class="text-xs text-slate-200">
+            Requer 2.000 EXP e custa R$ 1.000,00 por chamada (não gasta EXP) • 70% de aceitar e 30% de negar!
+          </p>
+        </div>
+        <button type="button" onclick="closeDuoModal()" class="text-slate-300 hover:text-white text-sm font-bold cursor-pointer">
+          Fechar
+        </button>
+      </div>
+      <div id="duo-famous-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3 overflow-y-auto pr-1 text-xs sm:text-sm"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: VIAGEM INTERESTADUAL ==================== -->
+  <div id="travel-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-2xl bg-streetcard border border-streetborder rounded-3xl p-6 space-y-4 shadow-2xl max-h-[85vh] flex flex-col">
+      <div class="flex items-center justify-between border-b border-streetborder pb-3">
+        <div>
+          <h3 class="text-lg font-black text-white">Viagem Interestadual</h3>
+          <p class="text-xs text-slate-200">Cada estado só tem batalhas e eventos daquele estado.</p>
+        </div>
+        <button type="button" onclick="closeTravelModal()" class="text-slate-300 hover:text-white text-sm font-bold cursor-pointer">
+          Fechar
+        </button>
+      </div>
+      <div id="travel-destinations-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3 overflow-y-auto pr-1 text-xs sm:text-sm"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: APOSENTADORIA ==================== -->
+  <div id="retire-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-lg bg-streetcard border border-streetborder rounded-3xl p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-streetborder pb-3">
+        <h3 class="text-lg font-black text-white">Aposentar das Batalhas</h3>
+        <button type="button" onclick="closeRetireModal()" class="text-slate-300 hover:text-white text-sm font-bold cursor-pointer">
+          Fechar
+        </button>
+      </div>
+      <p class="text-xs sm:text-sm text-slate-200">
+        Ao aposentar, sua carreira fica salva em <strong>Carreiras Salvas</strong> e conta para liberar <strong>Emicida</strong> (após 2 carreiras aposentadas).
+      </p>
+      <div id="retire-big-four-status" class="p-3 rounded-2xl bg-streetpanel border border-streetborder text-xs text-amber-200"></div>
+
+      <div class="space-y-2.5">
+        <button
+          type="button"
+          onclick="confirmRetirement('Focar na Música')"
+          class="w-full text-left p-4 rounded-2xl bg-streetpanel hover:border-gold border border-streetborder transition cursor-pointer"
+        >
+          <div class="font-bold text-goldlight text-sm">Focar na Música</div>
+          <div class="text-xs text-slate-200 mt-0.5">Estúdio, álbuns, singles e shows autorais com identidade de batalha.</div>
+        </button>
+
+        <button
+          type="button"
+          onclick="confirmRetirement('Focar no Pessoal')"
+          class="w-full text-left p-4 rounded-2xl bg-streetpanel hover:border-neoncyan border border-streetborder transition cursor-pointer"
+        >
+          <div class="font-bold text-neoncyan text-sm">Focar no Pessoal</div>
+          <div class="text-xs text-slate-200 mt-0.5">Família, tranquilidade, saúde mental e projetos pessoais.</div>
+        </button>
+
+        <button
+          type="button"
+          onclick="confirmRetirement('Focar em Collab, Rolês e Curtir a Vida com Fama')"
+          class="w-full text-left p-4 rounded-2xl bg-streetpanel hover:border-pink-400 border border-streetborder transition cursor-pointer"
+        >
+          <div class="font-bold text-pink-300 text-sm">Focar em Collab, Rolês e Curtir a Vida com Fama</div>
+          <div class="text-xs text-slate-200 mt-0.5">Participações, eventos, viagens e curtir o respeito conquistado na cena.</div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: CARREIRAS SALVAS ==================== -->
+  <div id="saved-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-2xl bg-streetcard border border-streetborder rounded-3xl p-6 space-y-4 shadow-2xl max-h-[85vh] flex flex-col">
+      <div class="flex items-center justify-between border-b border-streetborder pb-3">
+        <div>
+          <h3 class="text-lg font-black text-white">Carreiras Salvas (Aposentadas)</h3>
+          <p class="text-xs text-slate-300">2 carreiras aposentadas desbloqueiam Emicida na criação.</p>
+        </div>
+        <button type="button" onclick="closeSavedCareersModal()" class="text-slate-300 hover:text-white text-sm font-bold cursor-pointer">
+          Fechar
+        </button>
+      </div>
+      <div id="saved-careers-list" class="space-y-3 overflow-y-auto pr-1 text-xs sm:text-sm"></div>
+    </div>
+  </div>
+
+  <!-- Toast de Notificação -->
+  <div
+    id="toast-box"
+    class="hidden fixed bottom-5 right-5 z-50 max-w-sm px-4 py-3 rounded-2xl bg-streetpanel border border-gold/50 text-white text-xs sm:text-sm font-semibold shadow-2xl"
+  ></div>
+
+  <script>
+    // =========================================================================
+    // CONSTANTES, ATRIBUTOS, INSPIRAÇÕES, LIGA CENTRAL E ELENCO ATIVO 2025/2026
+    // =========================================================================
+    const STORAGE_ACTIVE_KEY = "bdr_carreira_ativa_v8";
+    const STORAGE_RETIRED_KEY = "bdr_carreiras_aposentadas_v8";
+    const ATTR_MAX = 1000;
+
+    const MONTHLY_TOP5_PRIZES = {
+      1: 5000,
+      2: 2000,
+      3: 1000,
+      4: 700,
+      5: 500
+    };
+
+    const ATTRIBUTES = [
+      { key: "punchline", label: "Punchline", desc: "Ataque direto, impacto e resposta cirúrgica" },
+      { key: "diccao", label: "Dicção", desc: "Clareza vocal, postura e domínio da roda" },
+      { key: "vocabulario", label: "Vocabulário", desc: "Repertório de palavras, trocadilhos e precisão" },
+      { key: "flow", label: "Flow", desc: "Cadência no beat, variação e musicalidade" },
+      { key: "estudo", label: "Estudo", desc: "Referências, leitura de adversário e repertório" },
+      { key: "metrica", label: "Métrica", desc: "Multissilábicas, encaixes e precisão rítmica" }
+    ];
+
+    const INSPIRATIONS = [
+      {
+        id: "emicida",
+        name: "Emicida",
+        tag: "Lenda • Desbloqueada após 2 carreiras aposentadas",
+        desc: "Base lendária completa em Punchline, Dicção, Vocabulário, Flow, Estudo e Métrica.",
+        requiresRetired: 2,
+        ranges: {
+          punchline: [42, 54],
+          diccao: [42, 54],
+          vocabulario: [44, 56],
+          flow: [42, 54],
+          estudo: [45, 58],
+          metrica: [40, 52]
+        }
+      },
+      {
+        id: "jotape",
+        name: "Jotapê",
+        tag: "Métrica • Punchline • Agressividade",
+        desc: "Destaque absurdo em métrica, punchline, dicção e estudo para amassar qualquer round.",
+        requiresRetired: 0,
+        ranges: {
+          punchline: [18, 28],
+          diccao: [16, 25],
+          vocabulario: [14, 22],
+          flow: [12, 20],
+          estudo: [15, 24],
+          metrica: [22, 32]
+        }
+      },
+      {
+        id: "brennuz",
+        name: "Brennuz",
+        tag: "Estudo • Vocabulário • Flow",
+        desc: "Jogo mental afiado com trocadilhos, estudo profundo e flow versátil.",
+        requiresRetired: 0,
+        ranges: {
+          punchline: [14, 22],
+          diccao: [13, 21],
+          vocabulario: [16, 25],
+          flow: [18, 28],
+          estudo: [22, 32],
+          metrica: [14, 22]
+        }
+      },
+      {
+        id: "barreto",
+        name: "Barreto",
+        tag: "Estudo • Dicção • Flow",
+        desc: "Domínio técnico com foco forte em estudo, dicção limpa e flow firme sobre o beat.",
+        requiresRetired: 0,
+        ranges: {
+          punchline: [12, 19],
+          diccao: [21, 30],
+          vocabulario: [13, 21],
+          flow: [21, 30],
+          estudo: [22, 31],
+          metrica: [12, 20]
+        }
+      },
+      {
+        id: "self",
+        name: "Se inspire em você mesmo",
+        tag: "Raiz Pura • Zero em tudo",
+        desc: "Comece do zero absoluto (0 em todos os atributos) e construa sua própria identidade na rua.",
+        requiresRetired: 0,
+        ranges: {
+          punchline: [0, 0],
+          diccao: [0, 0],
+          vocabulario: [0, 0],
+          flow: [0, 0],
+          estudo: [0, 0],
+          metrica: [0, 0]
+        }
+      }
+    ];
+
+    // MCs famosos / conhecidos da cena (excluindo aposentados/antigos como César, Douglas Din, Max Bo, Ryan SP e MC Guri)
+    const FAMOUS_100_MCS = [
+      { name: "Jotapê", uf: "SP", power: 92 }, { name: "Brennuz", uf: "SP", power: 91 },
+      { name: "Barreto", uf: "SP", power: 89 }, { name: "Kant", uf: "SP", power: 90 },
+      { name: "Apollo", uf: "SP", power: 88 }, { name: "Big Mike", uf: "SP", power: 89 },
+      { name: "Magrão", uf: "SP", power: 87 }, { name: "Krawk", uf: "SP", power: 88 },
+      { name: "Zuluzão", uf: "SP", power: 85 }, { name: "Bask", uf: "SP", power: 87 },
+      { name: "Guhhl", uf: "SP", power: 86 }, { name: "Tavin", uf: "SP", power: 85 },
+      { name: "Youngui", uf: "SP", power: 85 }, { name: "Diniz", uf: "SP", power: 84 },
+      { name: "Dopre", uf: "SP", power: 84 }, { name: "Levinsk", uf: "SP", power: 86 },
+      { name: "Tonhão", uf: "SP", power: 84 }, { name: "Alves", uf: "DF", power: 90 },
+      { name: "emeesse", uf: "DF", power: 86 }, { name: "Motta", uf: "DF", power: 85 },
+      { name: "Nobre", uf: "DF", power: 84 }, { name: "Zek", uf: "DF", power: 83 },
+      { name: "Jhon", uf: "DF", power: 83 }, { name: "Hate", uf: "DF", power: 82 },
+      { name: "JH", uf: "DF", power: 82 }, { name: "Neo BXD", uf: "RJ", power: 89 },
+      { name: "Choice", uf: "RJ", power: 88 }, { name: "Orochi", uf: "RJ", power: 89 },
+      { name: "Xamã", uf: "RJ", power: 87 }, { name: "Estudante", uf: "RJ", power: 86 },
+      { name: "Martzin", uf: "RJ", power: 87 }, { name: "Jhony MC", uf: "RJ", power: 88 },
+      { name: "Meno Tody", uf: "RJ", power: 83 }, { name: "Less", uf: "RJ", power: 84 },
+      { name: "Ruan", uf: "RJ", power: 84 }, { name: "MT", uf: "RJ", power: 83 },
+      { name: "Tubarão", uf: "RJ", power: 83 }, { name: "PH", uf: "RJ", power: 82 },
+      { name: "Vitu", uf: "PE", power: 89 }, { name: "Vinicin", uf: "PE", power: 87 },
+      { name: "OD", uf: "PE", power: 84 }, { name: "Léo da Hornett", uf: "PE", power: 84 },
+      { name: "Kauan", uf: "PE", power: 83 }, { name: "Menezes", uf: "PE", power: 83 },
+      { name: "Kaike", uf: "BA", power: 86 }, { name: "Hades", uf: "BA", power: 85 },
+      { name: "Lázaro", uf: "BA", power: 84 }, { name: "Mestre", uf: "BA", power: 83 },
+      { name: "Nego Free", uf: "BA", power: 84 }, { name: "Biu", uf: "BA", power: 82 },
+      { name: "Koringa", uf: "BA", power: 82 }, { name: "Sampaio", uf: "BA", power: 81 },
+      { name: "FBC", uf: "MG", power: 88 }, { name: "Oreia", uf: "MG", power: 86 },
+      { name: "Sid", uf: "MG", power: 88 }, { name: "Lázaro BH", uf: "MG", power: 84 },
+      { name: "KP", uf: "MG", power: 85 }, { name: "Vandal", uf: "MG", power: 84 },
+      { name: "Vini BH", uf: "MG", power: 83 }, { name: "Noventa", uf: "ES", power: 89 },
+      { name: "Dudu", uf: "ES", power: 87 }, { name: "Jota ES", uf: "ES", power: 83 },
+      { name: "Breno ES", uf: "ES", power: 82 }, { name: "Dias", uf: "PR", power: 86 },
+      { name: "Mazin", uf: "PR", power: 85 }, { name: "Lau", uf: "PR", power: 84 },
+      { name: "Kauan PR", uf: "PR", power: 83 }, { name: "Rafa PR", uf: "PR", power: 82 },
+      { name: "Tchelo", uf: "RS", power: 86 }, { name: "Zé", uf: "RS", power: 84 },
+      { name: "Moura", uf: "RS", power: 84 }, { name: "Nando RS", uf: "RS", power: 83 },
+      { name: "Biel RS", uf: "RS", power: 82 }, { name: "Vini SC", uf: "SC", power: 85 },
+      { name: "Gabs SC", uf: "SC", power: 84 }, { name: "Caio SC", uf: "SC", power: 83 },
+      { name: "Ruan SC", uf: "SC", power: 82 }, { name: "Xamuel", uf: "RS", power: 92 },
+      { name: "Hogue", uf: "PE", power: 91 }, { name: "Ike", uf: "MG", power: 91 },
+      { name: "Bobby Mídya", uf: "PA", power: 90 }, { name: "Martin", uf: "CE", power: 89 },
+      { name: "Santoz", uf: "TO", power: 89 }, { name: "Mika", uf: "GO", power: 89 },
+      { name: "Havel", uf: "MT", power: 88 }, { name: "Vitú", uf: "PE", power: 90 },
+      { name: "MCharles", uf: "CE", power: 90 }, { name: "Neto", uf: "RR", power: 87 },
+      { name: "Blink", uf: "AM", power: 88 }, { name: "Jaya Luuck", uf: "BA", power: 89 },
+      { name: "Rico Mesquita", uf: "RJ", power: 88 }, { name: "WL BXD", uf: "RN", power: 87 },
+      { name: "Kaell", uf: "RO", power: 88 }, { name: "Kamui", uf: "MS", power: 88 },
+      { name: "Stash", uf: "PB", power: 88 }, { name: "Jeffe", uf: "DF", power: 89 }
+    ];
+
+    const LIGA_CENTRAL_105_MCS = [
+      { name: "Jotapê", uf: "SP", city: "São Paulo", pts: 64, wins: 19, twolalas: 5 },
+      { name: "Kant", uf: "SP", city: "Barueri", pts: 58, wins: 17, twolalas: 4 },
+      { name: "Neo BXD", uf: "RJ", city: "Rio de Janeiro", pts: 51, wins: 15, twolalas: 4 },
+      { name: "Noventa", uf: "ES", city: "Vitória", pts: 47, wins: 14, twolalas: 3 },
+      { name: "Big Mike", uf: "SP", city: "São Paulo", pts: 44, wins: 13, twolalas: 3 },
+      { name: "KLJR", uf: "SP", city: "Mauá", pts: 41, wins: 12, twolalas: 3 },
+      { name: "Bomfim", uf: "SP", city: "São Paulo", pts: 38, wins: 11, twolalas: 4 },
+      { name: "Youngui", uf: "SP", city: "São Paulo", pts: 35, wins: 10, twolalas: 2 },
+      { name: "Acuca", uf: "PE", city: "Recife", pts: 33, wins: 10, twolalas: 2 },
+      { name: "Ianzin", uf: "SP", city: "São Paulo", pts: 31, wins: 9, twolalas: 2 },
+      { name: "Rank", uf: "PB", city: "João Pessoa", pts: 27, wins: 8, twolalas: 2 },
+      { name: "Kadrosh", uf: "RO", city: "Vilhena", pts: 27, wins: 7, twolalas: 1 },
+      { name: "Levinsk", uf: "SP", city: "São Paulo", pts: 24, wins: 7, twolalas: 2 },
+      { name: "Gomes", uf: "DF", city: "Brasília", pts: 21, wins: 6, twolalas: 1 },
+      { name: "Jaya Luuck", uf: "BA", city: "Salvador", pts: 19, wins: 6, twolalas: 1 },
+      { name: "Velhote", uf: "RO", city: "Porto Velho", pts: 15, wins: 5, twolalas: 1 },
+      { name: "Todo da Rima", uf: "SP", city: "São Paulo", pts: 14, wins: 4, twolalas: 1 },
+      { name: "Vilela", uf: "MG", city: "Uberlândia", pts: 9, wins: 3, twolalas: 1 },
+      { name: "Juca", uf: "SP", city: "Santos", pts: 9, wins: 3, twolalas: 0 },
+      { name: "Hynoto", uf: "MG", city: "Belo Horizonte", pts: 2, wins: 1, twolalas: 1 },
+      { name: "TH", uf: "SP", city: "São Paulo", pts: 1, wins: 1, twolalas: 0 }
+    ];
+
+    (function fillLiga105() {
+      const ufs = ["SP", "RJ", "MG", "BA", "PR", "RS", "SC", "DF", "PE", "CE", "ES", "GO", "PA", "AM"];
+      const cities = {
+        SP: "São Paulo", RJ: "Rio de Janeiro", MG: "Belo Horizonte", BA: "Salvador",
+        PR: "Curitiba", RS: "Porto Alegre", SC: "Florianópolis", DF: "Brasília",
+        PE: "Recife", CE: "Fortaleza", ES: "Vitória", GO: "Goiânia", PA: "Belém", AM: "Manaus"
+      };
+      const firsts = ["Kael", "Drik", "Luan", "Vini", "Biel", "Cauã", "Rafa", "Nando", "Téo", "Yuri", "Caio", "Enzo", "Léo", "Zé", "Gui", "Murilo", "Otávio", "Pedro", "Thiago", "Vitor"];
+      const tags = ["MC", "ZN", "ZL", "ZS", "011", "021", "031", "071", "Rima", "Flow", "Verso", "Bala", "Lírica", "Rua"];
+      let idx = 0;
+      while (LIGA_CENTRAL_105_MCS.length < 105) {
+        const uf = ufs[idx % ufs.length];
+        const name = `${firsts[idx % firsts.length]} ${tags[(idx * 3) % tags.length]}`;
+        const pts = idx < 10 ? 3 : idx < 24 ? 1 : 0;
+        LIGA_CENTRAL_105_MCS.push({
+          name,
+          uf,
+          city: cities[uf] || uf,
+          pts,
+          wins: pts > 0 ? Math.max(1, Math.floor(pts / 2)) : 0,
+          twolalas: 0
+        });
+        idx += 1;
+      }
+    })();
+
+    const LIGA_ELIGIBLE_FAMOUS_BATTLES = new Set([
+      "Batalha da Aldeia (Barueri)",
+      "Batalha do Carrão (SP)",
+      "Batalha do Senna (SP)",
+      "Batalha do Ana Rosa (SP)",
+      "Batalha da Norte (SP)",
+      "Batalha do S (SP)",
+      "Batalha da Matrix (ABC / SP)",
+      "Batalha da Leste (SP)",
+      "Batalha da VHD (SP)",
+      "Batalha da DZ9 (SP)",
+      "Batalha da Santa 013 (Santos / SP)",
+      "Batalha da Zil 2.0 (SP)",
+      "Batalha da Torre (Salvador)",
+      "Batalha do Coliseu (RJ)",
+      "Batalha da Helianto (RJ)",
+      "Batalha do Tanque (RJ)",
+      "Batalha Central (MG)",
+      "Batalha do Toca (MG)",
+      "Clandestina 031 (BH / MG)",
+      "Batalha do Poli (Vitória / ES)",
+      "Batalha da Praia (Vitória)",
+      "Batalha da V.O. (Curitiba / PR)",
+      "Batalha do Gladiador (SC)",
+      "Terror do Norte (AM / Norte)",
+      "Batalha do Museu (Brasília)",
+      "Batalha da Escadaria (Recife)",
+      "Copa Central de Freestyle",
+      "Aniversário da Batalha da Aldeia",
+      "Seletiva CPBMC",
+      "Regional CPBMC",
+      "Estadual",
+      "Duelo de MCs Nacional"
+    ]);
+
+    function isLigaEligibleBattle(battleTitle = "", tier = "") {
+      if (tier === "underground_local" || tier === "comum") return false;
+      if (["special_trio", "seletiva", "regional", "estadual", "nacional"].includes(tier)) {
+        return true;
+      }
+      const clean = String(battleTitle || "").toLowerCase();
+      for (const officialName of LIGA_ELIGIBLE_FAMOUS_BATTLES) {
+        const prefix = officialName.split("(")[0].trim().toLowerCase();
+        if (prefix && clean.includes(prefix)) {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    // Catálogo de 210 MCs ativos e atuais (2025/2026) — sem aposentados/antigos como César, Douglas Din, Max Bo, Ryan SP ou MC Guri
+    const ACTIVE_2026_MCS_RAW = [
+      { name: "Jotapê", uf: "SP", power: 94 }, { name: "Noventa", uf: "ES", power: 92 },
+      { name: "Xamuel", uf: "RS", power: 92 }, { name: "Hogue", uf: "PE", power: 91 },
+      { name: "Ike", uf: "MG", power: 91 }, { name: "Bobby Mídya", uf: "PA", power: 90 },
+      { name: "Martin", uf: "CE", power: 89 }, { name: "Santoz", uf: "TO", power: 89 },
+      { name: "Mika", uf: "GO", power: 89 }, { name: "Havel", uf: "MT", power: 88 },
+      { name: "Vitú", uf: "PE", power: 90 }, { name: "MCharles", uf: "CE", power: 90 },
+      { name: "Neto", uf: "RR", power: 87 }, { name: "Blink", uf: "AM", power: 88 },
+      { name: "Jaya Luuck", uf: "BA", power: 89 }, { name: "Rico Mesquita", uf: "RJ", power: 88 },
+      { name: "WL BXD", uf: "RN", power: 87 }, { name: "Kaell", uf: "RO", power: 88 },
+      { name: "Kamui", uf: "MS", power: 88 }, { name: "Stash", uf: "PB", power: 88 },
+      { name: "Jeffe", uf: "DF", power: 89 }, { name: "GR", uf: "MA", power: 86 },
+      { name: "Apaxi", uf: "AC", power: 86 }, { name: "Manel", uf: "BA", power: 87 },
+      { name: "Gajo", uf: "PI", power: 86 }, { name: "HW", uf: "SC", power: 87 },
+      { name: "Foguinho", uf: "MS", power: 86 }, { name: "Mano Gê", uf: "AP", power: 85 },
+      { name: "Subenê", uf: "PR", power: 88 }, { name: "Kant", uf: "SP", power: 91 },
+      { name: "Big Mike", uf: "SP", power: 90 }, { name: "KLJR", uf: "SP", power: 89 },
+      { name: "Neo BXD", uf: "RJ", power: 90 }, { name: "Levinsk", uf: "SP", power: 88 },
+      { name: "Prado", uf: "SP", power: 87 }, { name: "Todo da Rima", uf: "SP", power: 85 },
+      { name: "Vilela", uf: "MG", power: 86 }, { name: "Juca", uf: "SP", power: 85 },
+      { name: "Hynoto", uf: "MG", power: 84 }, { name: "TH", uf: "SP", power: 84 },
+      { name: "Rank", uf: "PB", power: 87 }, { name: "Kadrosh", uf: "RO", power: 87 },
+      { name: "Velhote", uf: "RO", power: 85 }, { name: "Bomfim", uf: "SP", power: 88 },
+      { name: "Youngui", uf: "SP", power: 87 }, { name: "Acuca", uf: "PE", power: 88 },
+      { name: "Ianzin", uf: "SP", power: 87 }, { name: "Gomes", uf: "DF", power: 87 },
+      { name: "Glaubin", uf: "SP", power: 88 }, { name: "Snake", uf: "SP", power: 87 },
+      { name: "Aloy", uf: "SP", power: 86 }, { name: "PH Original", uf: "RO", power: 85 },
+      { name: "Dudu", uf: "ES", power: 88 }, { name: "Torvi", uf: "SP", power: 86 },
+      { name: "Perigo", uf: "RJ", power: 85 }, { name: "Slaik", uf: "SP", power: 87 },
+      { name: "Devilzinha", uf: "SP", power: 86 }, { name: "Negrote", uf: "SP", power: 86 },
+      { name: "Arnold", uf: "SP", power: 85 }, { name: "Naia", uf: "SP", power: 85 },
+      { name: "Mano Ayron", uf: "SP", power: 85 }, { name: "Snormax", uf: "SP", power: 84 },
+      { name: "Nix", uf: "SP", power: 85 }, { name: "Kroy", uf: "SP", power: 84 },
+      { name: "Bask", uf: "SP", power: 87 }, { name: "Japa", uf: "SP", power: 88 },
+      { name: "MC Stevan", uf: "SP", power: 85 }, { name: "Black Panter", uf: "SP", power: 88 },
+      { name: "Sáira", uf: "SP", power: 86 }, { name: "BTC", uf: "SP", power: 89 },
+      { name: "Léo Alves", uf: "SP", power: 85 }, { name: "Guri ZL", uf: "SP", power: 84 },
+      { name: "Drika", uf: "SP", power: 86 }, { name: "Kael SP", uf: "SP", power: 85 },
+      { name: "Vini ZL", uf: "SP", power: 84 }, { name: "Biel ZS", uf: "SP", power: 84 },
+      { name: "Nando ZN", uf: "SP", power: 83 }, { name: "Cauã ABC", uf: "SP", power: 85 },
+      { name: "Rafa 013", uf: "SP", power: 84 }, { name: "Téo Campinas", uf: "SP", power: 83 },
+      { name: "Yuri Bauru", uf: "SP", power: 84 }, { name: "Caio Sorocaba", uf: "SP", power: 83 },
+      { name: "Enzo Ribeirão", uf: "SP", power: 83 }, { name: "Léo Santos", uf: "SP", power: 84 },
+      { name: "Zé Osasco", uf: "SP", power: 83 }, { name: "Gui Guarulhos", uf: "SP", power: 84 },
+      { name: "Murilo Mauá", uf: "SP", power: 83 }, { name: "Otávio Diadema", uf: "SP", power: 82 },
+      { name: "Pedro Santo André", uf: "SP", power: 83 }, { name: "Thiago Suzano", uf: "SP", power: 82 },
+      { name: "Vitor Mogi", uf: "SP", power: 82 }, { name: "Luan Itaquera", uf: "SP", power: 84 },
+      { name: "Drik Capão", uf: "SP", power: 85 }, { name: "Kael Grajaú", uf: "SP", power: 84 },
+      { name: "Vini Heliópolis", uf: "SP", power: 84 }, { name: "Biel Brasilândia", uf: "SP", power: 84 },
+      { name: "Nando Jaraguá", uf: "SP", power: 83 }, { name: "Cauã Sapopemba", uf: "SP", power: 83 },
+      { name: "Rafa Pirituba", uf: "SP", power: 82 }, { name: "Téo Lapa", uf: "SP", power: 82 },
+      { name: "Yuri Pinheiros", uf: "SP", power: 83 }, { name: "Caio Butantã", uf: "SP", power: 83 },
+      { name: "Enzo Tatuapé", uf: "SP", power: 84 }, { name: "Léo Mooca", uf: "SP", power: 83 },
+      { name: "Zé Ipiranga", uf: "SP", power: 82 }, { name: "Gui Vila Mariana", uf: "SP", power: 83 },
+      { name: "Murilo Santana", uf: "SP", power: 83 }, { name: "Otávio Tucuruvi", uf: "SP", power: 82 },
+      { name: "Pedro Freguesia", uf: "SP", power: 82 }, { name: "Thiago Casa Verde", uf: "SP", power: 83 },
+      { name: "Vitor Campo Limpo", uf: "SP", power: 83 }, { name: "Luan Jabaquara", uf: "SP", power: 82 },
+      { name: "Drik Interlagos", uf: "SP", power: 83 }, { name: "Kael Pedreira", uf: "SP", power: 82 },
+      { name: "Vini Cidade Dutra", uf: "SP", power: 82 }, { name: "Biel Guaianases", uf: "SP", power: 83 },
+      { name: "Nando São Mateus", uf: "SP", power: 83 }, { name: "Cauã Ermelino", uf: "SP", power: 82 },
+      { name: "Rafa Penha", uf: "SP", power: 83 }, { name: "Téo Belém", uf: "SP", power: 82 },
+      { name: "Yuri Brás", uf: "SP", power: 82 }, { name: "Caio Bom Retiro", uf: "SP", power: 82 },
+      { name: "Enzo Barra Funda", uf: "SP", power: 82 }, { name: "Léo Perdizes", uf: "SP", power: 83 },
+      { name: "Zé Sumaré", uf: "SP", power: 82 }, { name: "Gui Consolação", uf: "SP", power: 82 },
+      { name: "Murilo Liberdade", uf: "SP", power: 82 }, { name: "Otávio Bela Vista", uf: "SP", power: 82 },
+      { name: "Pedro Cambuci", uf: "SP", power: 82 }, { name: "Thiago Sé", uf: "SP", power: 81 },
+      { name: "Vitor República", uf: "SP", power: 81 }, { name: "Luan Santa Cecília", uf: "SP", power: 82 },
+      { name: "Drik Higienópolis", uf: "SP", power: 81 }, { name: "Kael Jardins", uf: "SP", power: 82 },
+      { name: "Vini Itaim", uf: "SP", power: 82 }, { name: "Biel Brooklin", uf: "SP", power: 82 },
+      { name: "Nando Moema", uf: "SP", power: 82 }, { name: "Cauã Saúde", uf: "SP", power: 82 },
+      { name: "Rafa Cursino", uf: "SP", power: 81 }, { name: "Téo Sacomã", uf: "SP", power: 81 },
+      { name: "Yuri Vila Prudente", uf: "SP", power: 82 }, { name: "Caio Artur Alvim", uf: "SP", power: 82 },
+      { name: "Enzo Cidade Líder", uf: "SP", power: 82 }, { name: "Léo José Bonifácio", uf: "SP", power: 81 },
+      { name: "Zé Lageado", uf: "SP", power: 81 }, { name: "Gui Iguatemi", uf: "SP", power: 81 },
+      { name: "Murilo Anhanguera", uf: "SP", power: 81 }, { name: "Otávio Perus", uf: "SP", power: 81 },
+      { name: "Pedro Cachoeirinha", uf: "SP", power: 82 }, { name: "Thiago Mandaqui", uf: "SP", power: 81 },
+      { name: "Vitor Jaçanã", uf: "SP", power: 81 }, { name: "Luan Tremembé", uf: "SP", power: 81 },
+      { name: "Drik Barueri", uf: "SP", power: 84 }, { name: "Kael Carapicuíba", uf: "SP", power: 82 },
+      { name: "Vini Cotia", uf: "SP", power: 82 }, { name: "Biel Itapevi", uf: "SP", power: 81 },
+      { name: "Nando Jandira", uf: "SP", power: 81 }, { name: "Cauã Santana Parnaíba", uf: "SP", power: 82 },
+      { name: "Rafa Taboão", uf: "SP", power: 83 }, { name: "Téo Embu", uf: "SP", power: 83 },
+      { name: "Yuri Itapecerica", uf: "SP", power: 81 }, { name: "Caio Ferraz", uf: "SP", power: 81 },
+      { name: "Enzo Poá", uf: "SP", power: 81 }, { name: "Léo Suzano", uf: "SP", power: 81 },
+      { name: "Zé Ribeirão Pires", uf: "SP", power: 81 }, { name: "Gui Rio Grande da Serra", uf: "SP", power: 80 },
+      { name: "Murilo São Caetano", uf: "SP", power: 82 }, { name: "Otávio Cubatão", uf: "SP", power: 81 },
+      { name: "Pedro Guarujá", uf: "SP", power: 82 }, { name: "Thiago Praia Grande", uf: "SP", power: 82 },
+      { name: "Vitor São Vicente", uf: "SP", power: 82 }, { name: "Luan Jundiaí", uf: "SP", power: 82 },
+      { name: "Drik Piracicaba", uf: "SP", power: 82 }, { name: "Kael Limeira", uf: "SP", power: 81 },
+      { name: "Vini Americana", uf: "SP", power: 81 }, { name: "Biel Marília", uf: "SP", power: 82 },
+      { name: "Nando Presidente Prudente", uf: "SP", power: 82 }, { name: "Cauã Araçatuba", uf: "SP", power: 81 },
+      { name: "Rafa São José do Rio Preto", uf: "SP", power: 82 }, { name: "Téo Franca", uf: "SP", power: 81 },
+      { name: "Yuri Araraquara", uf: "SP", power: 81 }, { name: "Caio São Carlos", uf: "SP", power: 81 },
+      { name: "Enzo Taubaté", uf: "SP", power: 81 }, { name: "Léo São José dos Campos", uf: "SP", power: 82 },
+      { name: "Zé Ubatuba", uf: "SP", power: 81 }, { name: "Gui Caraguatatuba", uf: "SP", power: 81 },
+      { name: "Murilo Ilhabela", uf: "SP", power: 80 }, { name: "Otávio Bragança", uf: "SP", power: 81 },
+      { name: "Pedro Atibaia", uf: "SP", power: 81 }, { name: "Thiago Botucatu", uf: "SP", power: 81 },
+      { name: "Vitor Jaú", uf: "SP", power: 81 }, { name: "Luan Assis", uf: "SP", power: 80 },
+      { name: "Drik Ourinhos", uf: "SP", power: 80 }, { name: "Kael Tupã", uf: "SP", power: 80 },
+      { name: "Vini Lins", uf: "SP", power: 80 }, { name: "Biel Catanduva", uf: "SP", power: 80 },
+      { name: "Nando Votuporanga", uf: "SP", power: 80 }, { name: "Cauã Fernandópolis", uf: "SP", power: 80 },
+      { name: "Rafa Barretos", uf: "SP", power: 81 }, { name: "Téo Bebedouro", uf: "SP", power: 80 },
+      { name: "Yuri Sertãozinho", uf: "SP", power: 80 }, { name: "Caio Mococa", uf: "SP", power: 80 },
+      { name: "Enzo São João da Boa Vista", uf: "SP", power: 80 }, { name: "Léo Itu", uf: "SP", power: 81 },
+      { name: "Zé Salto", uf: "SP", power: 80 }, { name: "Gui Indaiatuba", uf: "SP", power: 81 }
+    ];
+
+    const ACTIVE_2026_MCS = ACTIVE_2026_MCS_RAW.map((mc, idx) => {
+      const cityByUf = {
+        SP: "São Paulo", RJ: "Rio de Janeiro", MG: "Belo Horizonte", BA: "Salvador",
+        ES: "Vitória", DF: "Brasília", PE: "Recife", PR: "Curitiba", SC: "Florianópolis",
+        AM: "Manaus", RS: "Porto Alegre", CE: "Fortaleza", PA: "Belém", GO: "Goiânia",
+        MT: "Cuiabá", MS: "Campo Grande", PB: "João Pessoa", RN: "Natal", RO: "Porto Velho",
+        TO: "Palmas", MA: "São Luís", PI: "Teresina", AC: "Rio Branco", RR: "Boa Vista",
+        AP: "Macapá"
+      };
+      const pts = idx < 18 ? Math.max(4, 38 - idx * 2) : idx < 45 ? 2 : 0;
+      const wins = pts > 0 ? Math.max(1, Math.floor(pts / 2)) : 0;
+      const twolalas = idx < 10 ? 1 : 0;
+      return { name: mc.name, uf: mc.uf, city: cityByUf[mc.uf] || mc.uf, power: mc.power, pts, wins, twolalas };
+    });
+
+    // Nomes genéricos/underground exclusivos para rodas pequenas iniciais (sem Tonhão, Bask ou MCs famosos)
+    const UNDERGROUND_MCS_BY_UF = {
+      SP: [
+        "MC Triz", "MC Luan ZL", "MC Kauã 011", "MC Drik SP", "MC Brisa", "MC Faísca",
+        "MC Eco", "MC Gume", "MC Prisma", "MC Vértice", "MC Nó", "MC Pulso",
+        "MC Linha", "MC Corte", "MC Trilho", "MC Sombra SP", "MC Raiz ZL", "MC Foco ZS"
+      ],
+      RJ: [
+        "MC Kael 021", "MC Vini RJ", "MC Biel Maré", "MC Léo Norte", "MC Rafa Lapa",
+        "MC Yuri BXD", "MC Caio Madureira", "MC Téo Centro", "MC Pulso RJ", "MC Faísca 021"
+      ],
+      MG: [
+        "MC Murilo 031", "MC Otávio BH", "MC Pedro Pampulha", "MC Thiago Barreiro",
+        "MC Vitor Savassi", "MC Kael Minas", "MC Eco 031", "MC Gume BH"
+      ],
+      BA: [
+        "MC Cauã 071", "MC Nando Pelourinho", "MC Zé Barra", "MC Gui Itapuã",
+        "MC Luan Bahia", "MC Raiz 071", "MC Pulso Salvador", "MC Faísca BA"
+      ],
+      DEFAULT: [
+        "MC Calibre", "MC Pulso", "MC Faísca", "MC Eco", "MC Gume",
+        "MC Prisma", "MC Vértice", "MC Raiz", "MC Ponto Zero", "MC Impacto"
+      ]
+    };
+
+    const STATE_FAMOUS_BATTLES = {
+      SP: [
+        { id: "bda_normal", name: "Batalha da Aldeia (Barueri)", minAttr: 50, minXp: 700, minFollowers: 800, bracketSize: 16, prize: 600, xpReward: 320, ligaPts: 3, saturdayOnly: false },
+        { id: "batalha_carrao", name: "Batalha do Carrão (SP)", minAttr: 50, minXp: 600, minFollowers: 600, bracketSize: 16, prize: 480, xpReward: 280, ligaPts: 3, saturdayOnly: false },
+        { id: "batalha_s", name: "Batalha do S (SP)", minAttr: 50, minXp: 550, minFollowers: 550, bracketSize: 16, prize: 450, xpReward: 270, ligaPts: 2, saturdayOnly: false },
+        { id: "batalha_norte", name: "Batalha da Norte (SP)", minAttr: 50, minXp: 550, minFollowers: 500, bracketSize: 16, prize: 400, xpReward: 260, ligaPts: 2, saturdayOnly: false },
+        { id: "ana_rosa", name: "Batalha do Ana Rosa (SP)", minAttr: 50, minXp: 500, minFollowers: 450, bracketSize: 16, prize: 350, xpReward: 240, ligaPts: 2, saturdayOnly: false },
+        { id: "batalha_leste", name: "Batalha da Leste (SP)", minAttr: 65, minXp: 1200, minFollowers: 1800, bracketSize: 16, prize: 750, xpReward: 360, ligaPts: 4, saturdayOnly: true }
+      ],
+      RJ: [
+        { id: "batalha_tanque", name: "Batalha do Tanque (RJ)", minAttr: 50, minXp: 650, minFollowers: 750, bracketSize: 16, prize: 550, xpReward: 300, ligaPts: 3, saturdayOnly: false },
+        { id: "batalha_coliseu_rj", name: "Batalha do Coliseu (RJ)", minAttr: 50, minXp: 500, minFollowers: 450, bracketSize: 16, prize: 350, xpReward: 240, ligaPts: 2, saturdayOnly: false }
+      ],
+      MG: [
+        { id: "batalha_central_mg", name: "Batalha Central (MG)", minAttr: 50, minXp: 550, minFollowers: 500, bracketSize: 16, prize: 420, xpReward: 250, ligaPts: 3, saturdayOnly: false },
+        { id: "clandestina_031", name: "Clandestina 031 (BH / MG)", minAttr: 50, minXp: 600, minFollowers: 600, bracketSize: 16, prize: 480, xpReward: 280, ligaPts: 3, saturdayOnly: false }
+      ],
+      BA: [
+        { id: "batalha_torre", name: "Batalha da Torre (Salvador)", minAttr: 50, minXp: 600, minFollowers: 650, bracketSize: 16, prize: 500, xpReward: 290, ligaPts: 3, saturdayOnly: true }
+      ],
+      ES: [
+        { id: "batalha_poli_es", name: "Batalha do Poli (Vitória / ES)", minAttr: 50, minXp: 500, minFollowers: 450, bracketSize: 16, prize: 350, xpReward: 240, ligaPts: 2, saturdayOnly: false }
+      ],
+      DF: [
+        { id: "batalha_museu_df", name: "Batalha do Museu (Brasília)", minAttr: 50, minXp: 650, minFollowers: 750, bracketSize: 16, prize: 550, xpReward: 310, ligaPts: 3, saturdayOnly: false }
+      ],
+      PE: [
+        { id: "batalha_escadaria_pe", name: "Batalha da Escadaria (Recife)", minAttr: 50, minXp: 550, minFollowers: 550, bracketSize: 16, prize: 420, xpReward: 260, ligaPts: 3, saturdayOnly: false }
+      ],
+      PR: [
+        { id: "batalha_vo_pr", name: "Batalha da V.O. (Curitiba / PR)", minAttr: 50, minXp: 550, minFollowers: 500, bracketSize: 16, prize: 420, xpReward: 260, ligaPts: 3, saturdayOnly: false }
+      ],
+      SC: [
+        { id: "batalha_gladiador_sc", name: "Batalha do Gladiador (SC)", minAttr: 50, minXp: 550, minFollowers: 500, bracketSize: 16, prize: 420, xpReward: 260, ligaPts: 2, saturdayOnly: false }
+      ],
+      AM: [
+        { id: "terror_do_norte", name: "Terror do Norte (AM / Norte)", minAttr: 50, minXp: 600, minFollowers: 600, bracketSize: 16, prize: 480, xpReward: 280, ligaPts: 3, saturdayOnly: false }
+      ]
+    };
+
+    const TRAVEL_STATES = [
+      { uf: "SP", name: "São Paulo (SP)", cost: 180, desc: "Batalha da Aldeia, Carrão, S, Norte, Ana Rosa e Batalha da Leste (sábados)." },
+      { uf: "RJ", name: "Rio de Janeiro (RJ)", cost: 220, desc: "Batalha do Tanque, Coliseu e rodas do 021." },
+      { uf: "MG", name: "Minas Gerais (MG)", cost: 210, desc: "Batalha Central, Clandestina 031 e palco do Nacional em BH." },
+      { uf: "BA", name: "Bahia (BA)", cost: 280, desc: "Batalha da Torre em Salvador (somente aos sábados)." },
+      { uf: "ES", name: "Espírito Santo (ES)", cost: 220, desc: "Batalha do Poli em Vitória e circuito capixaba." },
+      { uf: "DF", name: "Distrito Federal (DF)", cost: 260, desc: "Batalha do Museu em Brasília e cena do Centro-Oeste." },
+      { uf: "PE", name: "Pernambuco (PE)", cost: 300, desc: "Batalha da Escadaria em Recife e força nordestina." },
+      { uf: "PR", name: "Paraná (PR)", cost: 220, desc: "Batalha da V.O. em Curitiba e cena do Sul." },
+      { uf: "SC", name: "Santa Catarina (SC)", cost: 240, desc: "Batalha do Gladiador e rodas catarinenses." },
+      { uf: "AM", name: "Amazonas (AM)", cost: 340, desc: "Terror do Norte e batalhas da região Norte." }
+    ];
+
+    const WEEKDAYS_PT = [
+      "Domingo",
+      "Segunda-feira",
+      "Terça-feira",
+      "Quarta-feira",
+      "Quinta-feira",
+      "Sexta-feira",
+      "Sábado"
+    ];
+
+    let state = null;
+    let selectedInspirationId = "jotape";
+    let activeTab = "liga";
+    let toastTimer = null;
+
+    function createInitialState({ name, vulgo, age, city, stateUF, inspiration }) {
+      const attrs = {};
+      for (const a of ATTRIBUTES) {
+        const range = inspiration.ranges[a.key] || [0, 0];
+        attrs[a.key] = randInt(range[0], range[1]);
+      }
+
+      return {
+        name,
+        vulgo,
+        age,
+        homeCity: city,
+        homeUF: stateUF,
+        stateUF,
+        inspirationId: inspiration.id,
+        inspirationName: inspiration.name,
+        year: 2027,
+        month: 1,
+        day: 1,
+        dayOfWeek: 5,
+        xp: 0,
+        money: 150,
+        followers: 35,
+        ligaPoints: 0,
+        ligaWins: 0,
+        ligaTwolalas: 0,
+        freePoints: 0,
+        attributes: attrs,
+        partnerMc: null,
+        trioPartners: [],
+        titles: [],
+        usedFamousMcs: [],
+        currentOpportunity: null,
+        activeTournament: null,
+        yearlyStats: {
+          year: 2027,
+          bdaWins: 0,
+          bdaAnniversaryInvited: false,
+          bdaAnniversaryPlayed: false,
+          seletivaDone: false,
+          regionalDone: false,
+          estadualQualified: false,
+          estadualDone: false,
+          nacionalQualified: false,
+          nacionalDone: false
+        },
+        whatsappMessages: [
+          {
+            id: "wa_welcome",
+            date: "01/01/2027",
+            from: "Organização da Cena",
+            role: "Boas-vindas",
+            text: `Bem-vindo, ${vulgo}! Treine seus atributos, dispute batalhas no seu estado e pontue na Liga Central vencendo batalhas famosas ou underground famosas.`
+          }
+        ],
+        socialPosts: [
+          {
+            author: "@cena_freestyle",
+            text: `Novo nome chegando na pista de ${city} (${stateUF}): ${vulgo} inicia a caminhada!`,
+            likes: 28,
+            date: "01/01/2027"
+          }
+        ],
+        feedLog: [
+          `01/01/2027 — ${vulgo} (${name}, ${age} anos) iniciou a carreira em ${city} - ${stateUF} com inspiração em ${inspiration.name}.`
+        ]
+      };
+    }
+
+    // =========================================================================
+    // UTILITÁRIOS E PERSISTÊNCIA
+    // =========================================================================
+    function randInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function formatMoney(val) {
+      return "R$ " + Number(val || 0).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function formatDateStr(d, m, y) {
+      return `${String(d).padStart(2, "0")}/${String(m).padStart(2, "0")}/${y}`;
+    }
+
+    function getCurrentDateStr() {
+      if (!state) return "01/01/2027";
+      return formatDateStr(state.day, state.month, state.year);
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById("toast-box");
+      if (!box) return;
+      box.textContent = msg;
+      box.classList.remove("hidden");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add("hidden");
+      }, 3600);
+    }
+
+    function saveActiveCareer() {
+      if (!state) return;
+      try {
+        localStorage.setItem(STORAGE_ACTIVE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function loadActiveCareer() {
+      try {
+        const raw = localStorage.getItem(STORAGE_ACTIVE_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function getRetiredCareers() {
+      try {
+        const raw = localStorage.getItem(STORAGE_RETIRED_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveRetiredCareers(list) {
+      try {
+        localStorage.setItem(STORAGE_RETIRED_KEY, JSON.stringify(list));
+      } catch (e) {}
+    }
+
+    function getMaxAttributeValue() {
+      if (!state) return 0;
+      return Math.max(...Object.values(state.attributes));
+    }
+
+    function getTotalAttributeSum() {
+      if (!state) return 0;
+      return Object.values(state.attributes).reduce((acc, v) => acc + v, 0);
+    }
+
+    function getStrongestAttributeLabel(attrsObj) {
+      let bestKey = "punchline";
+      let bestVal = -1;
+      for (const a of ATTRIBUTES) {
+        const val = attrsObj[a.key] || 0;
+        if (val > bestVal) {
+          bestVal = val;
+          bestKey = a.key;
+        }
+      }
+      const found = ATTRIBUTES.find(a => a.key === bestKey);
+      return found ? found.label : "Punchline";
+    }
+
+    function checkBigFourCompleted() {
+      if (!state) return false;
+      const t = state.titles.join(" ").toLowerCase();
+      const hasNacional = t.includes("nacional");
+      const hasBdaAniv = t.includes("aniversário da aldeia");
+      const hasEstadual = t.includes("estadual");
+      const hasBdaNormal = t.includes("batalha da aldeia");
+      return hasNacional && hasBdaAniv && hasEstadual && hasBdaNormal;
+    }
+
+    // =========================================================================
+    // LIGA CENTRAL DE MC'S (105 MCs) — RANKING MENSAL E PREMIAÇÃO TOP 5
+    // =========================================================================
+    function getLigaStandings() {
+      const baseList = LIGA_CENTRAL_105_MCS.map(m => ({ ...m, isPlayer: false }));
+      if (!state) {
+        return baseList.sort((a, b) => b.pts - a.pts || b.wins - a.wins || b.twolalas - a.twolalas);
+      }
+
+      const pPts = Number(state.ligaPoints || 0);
+      const pWins = Number(state.ligaWins || 0);
+      const pTwolalas = Number(state.ligaTwolalas || 0);
+
+      if (pPts <= 0 && pWins <= 0) {
+        return baseList.sort((a, b) => b.pts - a.pts || b.wins - a.wins || b.twolalas - a.twolalas);
+      }
+
+      const playerRow = {
+        name: state.vulgo,
+        uf: state.stateUF,
+        city: state.homeCity || state.stateUF,
+        pts: pPts,
+        wins: pWins,
+        twolalas: pTwolalas,
+        isPlayer: true
+      };
+
+      return [...baseList, playerRow].sort(
+        (a, b) => b.pts - a.pts || b.wins - a.wins || b.twolalas - a.twolalas
+      );
+    }
+
+    function getPlayerLigaPosition() {
+      if (!state) return LIGA_CENTRAL_105_MCS.length + 1;
+      const pPts = Number(state.ligaPoints || 0);
+      const pWins = Number(state.ligaWins || 0);
+      if (pPts <= 0 && pWins <= 0) {
+        return LIGA_CENTRAL_105_MCS.length + 1;
+      }
+      const standings = getLigaStandings();
+      const idx = standings.findIndex(r => r.isPlayer);
+      return idx >= 0 ? idx + 1 : LIGA_CENTRAL_105_MCS.length + 1;
+    }
+
+    function payMonthlyLigaTop5Prize() {
+      if (!state) return;
+      const pos = getPlayerLigaPosition();
+      const prize = MONTHLY_TOP5_PRIZES[pos];
+      if (prize) {
+        state.money += prize;
+        addFeed(
+          `${getCurrentDateStr()} — 🏆 LIGA CENTRAL TOP 5 MENSAL! Você fechou o mês em #${pos}º lugar e recebeu ${formatMoney(prize)}!`
+        );
+        showToast(`Liga Central #${pos}º lugar mensal! Você ganhou ${formatMoney(prize)}!`);
+      }
+    }
+
+    function renderLigaRankingContent() {
+      const standings = getLigaStandings();
+      const pos = getPlayerLigaPosition();
+      const isUnranked = state && Number(state.ligaPoints || 0) <= 0 && Number(state.ligaWins || 0) <= 0;
+
+      const unrankedNotice = isUnranked
+        ? `
+          <div class="p-3 rounded-2xl bg-streetpanel border border-rose-400/40 text-xs text-rose-100 flex flex-wrap items-center justify-between gap-2">
+            <span>
+              <strong>${state.vulgo}</strong> ainda está <strong>Fora do Ranking (#${pos})</strong> com <strong>0 pts</strong>. Vença batalhas registradas para entrar na tabela dos 105 MCs!
+            </span>
+            <span class="font-mono text-amber-200">Meta: pontuar na Liga</span>
+          </div>
+        `
+        : "";
+
+      return `
+        <div class="grid grid-cols-1 sm:grid-cols-5 gap-2">
+          <div class="p-2.5 rounded-xl bg-amber-500/15 border border-gold/40 text-xs">
+            <div class="font-mono font-extrabold text-goldlight">1º Lugar</div>
+            <div class="font-bold text-emerald-300">R$ 5.000,00</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-streetpanel border border-streetborder text-xs">
+            <div class="font-mono font-extrabold text-slate-200">2º Lugar</div>
+            <div class="font-bold text-emerald-300">R$ 2.000,00</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-streetpanel border border-streetborder text-xs">
+            <div class="font-mono font-extrabold text-slate-200">3º Lugar</div>
+            <div class="font-bold text-emerald-300">R$ 1.000,00</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-streetpanel border border-streetborder text-xs">
+            <div class="font-mono font-extrabold text-slate-200">4º Lugar</div>
+            <div class="font-bold text-emerald-300">R$ 700,00</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-streetpanel border border-streetborder text-xs">
+            <div class="font-mono font-extrabold text-slate-200">5º Lugar</div>
+            <div class="font-bold text-emerald-300">R$ 500,00</div>
+          </div>
+        </div>
+
+        ${unrankedNotice}
+
+        <div class="overflow-x-auto rounded-2xl border border-streetborder bg-streetbg/70">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-streetborder bg-streetpanel text-slate-200 uppercase font-mono text-[11px]">
+                <th class="py-2.5 px-3">#</th>
+                <th class="py-2.5 px-3">MC</th>
+                <th class="py-2.5 px-3">Cidade / UF</th>
+                <th class="py-2.5 px-3">Pontos</th>
+                <th class="py-2.5 px-3">Vitórias</th>
+                <th class="py-2.5 px-3">Twolalas</th>
+                <th class="py-2.5 px-3">Prêmio Mensal</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${standings.map((mc, i) => {
+                const rank = i + 1;
+                const monthlyPrize = MONTHLY_TOP5_PRIZES[rank];
+                return `
+                  <tr class="border-b border-streetborder/50 ${
+                    mc.isPlayer ? "bg-gold/15 text-goldlight font-bold" : "text-slate-100"
+                  }">
+                    <td class="py-2.5 px-3 font-mono">#${rank}</td>
+                    <td class="py-2.5 px-3">
+                      ${mc.name}
+                      ${mc.isPlayer ? `<span class="ml-1.5 px-2 py-0.5 rounded-full text-[10px] bg-gold text-streetbg font-extrabold">VOCÊ</span>` : ""}
+                    </td>
+                    <td class="py-2.5 px-3 text-slate-300">${mc.city} (${mc.uf})</td>
+                    <td class="py-2.5 px-3 font-mono font-bold text-neoncyan">${mc.pts} pts</td>
+                    <td class="py-2.5 px-3 font-mono">${mc.wins}</td>
+                    <td class="py-2.5 px-3 font-mono">${mc.twolalas}</td>
+                    <td class="py-2.5 px-3 font-mono text-emerald-300">
+                      ${monthlyPrize ? formatMoney(monthlyPrize) : "—"}
+                    </td>
+                  </tr>
+                `;
+              }).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function openSetupLigaModal() {
+      const body = document.getElementById("liga-modal-body");
+      if (body) body.innerHTML = renderLigaRankingContent();
+      document.getElementById("liga-ranking-modal").classList.remove("hidden");
+    }
+
+    function openLigaRankingModal() {
+      if (!state) return;
+      const body = document.getElementById("liga-modal-body");
+      if (body) body.innerHTML = renderLigaRankingContent();
+      document.getElementById("liga-ranking-modal").classList.remove("hidden");
+    }
+
+    function closeLigaRankingModal() {
+      document.getElementById("liga-ranking-modal").classList.add("hidden");
+    }
+
+    // =========================================================================
+    // TELA 1: INSPIRAÇÕES E CRIAÇÃO DE CARREIRA
+    // =========================================================================
+    function renderInspirationCards() {
+      const container = document.getElementById("inspiration-options");
+      if (!container) return;
+
+      const retired = getRetiredCareers();
+      const retiredCount = retired.length;
+
+      const counterEl = document.getElementById("retired-careers-counter");
+      if (counterEl) {
+        counterEl.textContent = `Carreiras aposentadas: ${retiredCount} / 2 para Emicida`;
+      }
+      const setupSavedEl = document.getElementById("setup-saved-count");
+      if (setupSavedEl) setupSavedEl.textContent = String(retiredCount);
+      const headerSavedEl = document.getElementById("header-saved-count");
+      if (headerSavedEl) headerSavedEl.textContent = String(retiredCount);
+
+      if (selectedInspirationId === "emicida" && retiredCount < 2) {
+        selectedInspirationId = "jotape";
+      }
+
+      container.innerHTML = INSPIRATIONS.map(insp => {
+        const locked = insp.requiresRetired > retiredCount;
+        const isSelected = selectedInspirationId === insp.id && !locked;
+
+        return `
+          <button
+            type="button"
+            onclick="selectInspiration('${insp.id}')"
+            class="text-left p-4 rounded-2xl border transition flex flex-col justify-between gap-2 cursor-pointer ${
+              locked
+                ? "bg-streetbg/60 border-streetborder/50 opacity-60"
+                : isSelected
+                ? "bg-streetpanel border-gold shadow-lg shadow-gold/15"
+                : "bg-streetpanel/70 border-streetborder hover:border-gold/50"
+            }"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-extrabold text-sm text-white">${insp.name}</span>
+                ${
+                  locked
+                    ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/20 text-rose-200 border border-rose-500/40">Bloqueado (${retiredCount}/2)</span>`
+                    : isSelected
+                    ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-gold text-streetbg">Selecionado</span>`
+                    : ""
+                }
+              </div>
+              <div class="text-[11px] font-mono text-neoncyan mt-0.5">${insp.tag}</div>
+              <p class="text-xs text-slate-200 mt-1.5 leading-relaxed">${insp.desc}</p>
+            </div>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function selectInspiration(id) {
+      const insp = INSPIRATIONS.find(i => i.id === id);
+      if (!insp) return;
+      const retiredCount = getRetiredCareers().length;
+      if (insp.requiresRetired > retiredCount) {
+        showToast("Aposente 2 carreiras para desbloquear Emicida!");
+        return;
+      }
+      selectedInspirationId = id;
+      renderInspirationCards();
+    }
+
+    function handleCreateCareer(event) {
+      event.preventDefault();
+      const name = document.getElementById("input-name").value.trim();
+      const vulgo = document.getElementById("input-vulgo").value.trim();
+      const age = parseInt(document.getElementById("input-age").value, 10);
+      const city = document.getElementById("input-city").value.trim();
+      const stateUF = document.getElementById("input-state").value;
+
+      if (!name || !vulgo || !city) {
+        showToast("Preencha nome, vulgo e cidade.");
+        return;
+      }
+      if (isNaN(age) || age < 14 || age > 23) {
+        showToast("A idade inicial deve ser entre 14 e 23 anos.");
+        return;
+      }
+
+      const inspiration = INSPIRATIONS.find(i => i.id === selectedInspirationId) || INSPIRATIONS[1];
+      state = createInitialState({ name, vulgo, age, city, stateUF, inspiration });
+      saveActiveCareer();
+      enterCareerScreen();
+      showToast(`Carreira criada! Você começa fora do Top 105 da Liga Central — conquiste pontos nas batalhas!`);
+    }
+
+    function enterCareerScreen() {
+      document.getElementById("setup-screen").classList.add("hidden");
+      document.getElementById("career-screen").classList.remove("hidden");
+      renderAllUI();
+    }
+
+    function resetToSetup() {
+      localStorage.removeItem(STORAGE_ACTIVE_KEY);
+      state = null;
+      document.getElementById("career-screen").classList.add("hidden");
+      document.getElementById("setup-screen").classList.remove("hidden");
+      renderInspirationCards();
+    }
+
+    // =========================================================================
+    // CALENDÁRIO E SIMULAÇÃO DO DIA
+    // =========================================================================
+    function daysInMonth(month, year) {
+      return new Date(year, month, 0).getDate();
+    }
+
+    function advanceCalendarOneDay() {
+      const oldMonth = state.month;
+      state.day += 1;
+      state.dayOfWeek = (state.dayOfWeek + 1) % 7;
+
+      const maxDays = daysInMonth(state.month, state.year);
+      if (state.day > maxDays) {
+        state.day = 1;
+        state.month += 1;
+        if (state.month > 12) {
+          state.month = 1;
+          state.year += 1;
+          state.age += 1;
+          state.yearlyStats = {
+            year: state.year,
+            bdaWins: 0,
+            bdaAnniversaryInvited: false,
+            bdaAnniversaryPlayed: false,
+            seletivaDone: false,
+            regionalDone: false,
+            estadualQualified: false,
+            estadualDone: false,
+            nacionalQualified: false,
+            nacionalDone: false
+          };
+          addFeed(`01/01/${state.year} — Nova temporada começou! ${state.vulgo} agora tem ${state.age} anos.`);
+        }
+      }
+
+      if (state.month !== oldMonth) {
+        payMonthlyLigaTop5Prize();
+      }
+    }
+
+    function addFeed(msg) {
+      state.feedLog.unshift(msg);
+      if (state.feedLog.length > 60) state.feedLog.pop();
+    }
+
+    function addSocialPost(author, text, likes) {
+      state.socialPosts.unshift({
+        author,
+        text,
+        likes,
+        date: getCurrentDateStr()
+      });
+      if (state.socialPosts.length > 40) state.socialPosts.pop();
+    }
+
+    function addWhatsAppMessage(msgObj) {
+      state.whatsappMessages.unshift({
+        id: "wa_" + Date.now() + "_" + randInt(100, 999),
+        date: getCurrentDateStr(),
+        actionType: null,
+        ...msgObj
+      });
+      if (state.whatsappMessages.length > 35) state.whatsappMessages.pop();
+    }
+
+    function simulateDay() {
+      if (!state) return;
+      if (state.activeTournament) {
+        showToast("Conclua sua batalha ativa na arena antes de avançar o dia!");
+        return;
+      }
+
+      advanceCalendarOneDay();
+      state.currentOpportunity = null;
+
+      const dateStr = getCurrentDateStr();
+      const weekdayName = WEEKDAYS_PT[state.dayOfWeek];
+
+      if (state.dayOfWeek === 0) {
+        state.xp += 12;
+        addFeed(`${dateStr} (Domingo) — Dia de descanso e escrita de rimas (+12 EXP). Sem batalhas aos domingos.`);
+        saveActiveCareer();
+        renderAllUI();
+        return;
+      }
+
+      if (
+        state.yearlyStats.bdaWins >= 3 &&
+        !state.yearlyStats.bdaAnniversaryInvited &&
+        state.month <= 7
+      ) {
+        state.yearlyStats.bdaAnniversaryInvited = true;
+        addWhatsAppMessage({
+          from: "Produção Batalha da Aldeia",
+          role: "Convite Oficial • Julho",
+          text: `Salve ${state.vulgo}! Você venceu 3 edições da Aldeia neste ano e está confirmado no Aniversário da BDA (Trio, 32 trios)! Escolha 2 MCs famosos para fechar seu trio.`,
+          actionType: "pick_bda_trio"
+        });
+        showToast("Novo convite no WhatsApp: Aniversário da Batalha da Aldeia (Trio)!");
+      }
+
+      if (
+        state.month === 7 &&
+        state.yearlyStats.bdaAnniversaryInvited &&
+        !state.yearlyStats.bdaAnniversaryPlayed &&
+        state.stateUF === "SP" &&
+        state.day >= 10 &&
+        Math.random() < 0.45
+      ) {
+        state.currentOpportunity = {
+          id: "bda_aniversario_trio",
+          title: `Aniversário da Batalha da Aldeia ${state.year} (Trio)`,
+          badge: "Evento Especial • Trio",
+          tier: "special_trio",
+          mode: "trio",
+          bracketSize: 32,
+          prize: 3500,
+          xpReward: 1200,
+          ligaPts: 4,
+          stateUF: "SP",
+          desc: "32 trios dos MCs mais pesados do Brasil em Barueri (SP). Confrontos Trio x Trio!"
+        };
+        addFeed(`${dateStr} — Chegou o dia do Aniversário da Batalha da Aldeia (Trio)!`);
+        saveActiveCareer();
+        renderAllUI();
+        return;
+      }
+
+      if (state.month === 10 && getMaxAttributeValue() >= 50 && state.xp >= 900) {
+        if (!state.yearlyStats.seletivaDone && state.day <= 14 && Math.random() < 0.5) {
+          state.currentOpportunity = {
+            id: "seletiva_cpbmc",
+            title: `Seletiva CPBMC — ${state.stateUF} (${state.year})`,
+            badge: "Circuito Nacional • Outubro",
+            tier: "seletiva",
+            mode: "solo",
+            bracketSize: 16,
+            prize: 500,
+            xpReward: 400,
+            ligaPts: 2,
+            stateUF: state.stateUF,
+            desc: `Seletiva oficial de ${state.stateUF} rumo ao Regional. Eliminação única no ano (sem repescagem).`
+          };
+          addFeed(`${dateStr} — Aberta a Seletiva CPBMC em ${state.stateUF}!`);
+          saveActiveCareer();
+          renderAllUI();
+          return;
+        }
+
+        if (state.yearlyStats.seletivaDone && !state.yearlyStats.regionalDone && state.day >= 15 && Math.random() < 0.55) {
+          state.currentOpportunity = {
+            id: "regional_cpbmc",
+            title: `Regional CPBMC — ${state.stateUF} (${state.year})`,
+            badge: "Regional Oficial • Outubro",
+            tier: "regional",
+            mode: "solo",
+            bracketSize: 16,
+            prize: 900,
+            xpReward: 550,
+            ligaPts: 3,
+            stateUF: state.stateUF,
+            desc: `Regional oficial de ${state.stateUF}. Campeão garante vaga no Estadual de Novembro!`
+          };
+          addFeed(`${dateStr} — Regional CPBMC de ${state.stateUF} disponível hoje!`);
+          saveActiveCareer();
+          renderAllUI();
+          return;
+        }
+      }
+
+      if (
+        state.month === 11 &&
+        state.yearlyStats.estadualQualified &&
+        !state.yearlyStats.estadualDone &&
+        Math.random() < 0.6
+      ) {
+        state.currentOpportunity = {
+          id: "estadual_cpbmc",
+          title: `Estadual ${state.stateUF} — Rumo ao Nacional (${state.year})`,
+          badge: "Estadual Oficial • Novembro",
+          tier: "estadual",
+          mode: "solo",
+          bracketSize: 16,
+          prize: 1800,
+          xpReward: 850,
+          ligaPts: 3,
+          stateUF: state.stateUF,
+          desc: `Disputa estadual exclusiva de MCs de ${state.stateUF}. O campeão classifica direto para o Nacional!`
+        };
+        addFeed(`${dateStr} — Chegou o Estadual de ${state.stateUF}!`);
+        saveActiveCareer();
+        renderAllUI();
+        return;
+      }
+
+      if (
+        state.month === 12 &&
+        state.yearlyStats.nacionalQualified &&
+        !state.yearlyStats.nacionalDone &&
+        state.day >= 8 &&
+        Math.random() < 0.65
+      ) {
+        state.currentOpportunity = {
+          id: "nacional_bh",
+          title: `Duelo de MCs Nacional ${state.year} — Viaduto Santa Tereza (BH)`,
+          badge: "Maior Evento do Ano • 32 MCs",
+          tier: "nacional",
+          mode: "solo",
+          bracketSize: 32,
+          prize: 8000,
+          xpReward: 2200,
+          ligaPts: 4,
+          stateUF: "MG",
+          desc: "32 maiores MCs do Brasil no Viaduto Santa Tereza em Belo Horizonte (MG)!"
+        };
+        addFeed(`${dateStr} — O Duelo de MCs Nacional em BH começou!`);
+        saveActiveCareer();
+        renderAllUI();
+        return;
+      }
+
+      const opp = pickDailyBattleOpportunity();
+      if (opp) {
+        state.currentOpportunity = opp;
+        addFeed(`${dateStr} (${weekdayName}) — Surgiu oportunidade: ${opp.title} (${opp.badge}).`);
+      } else {
+        const passiveXp = randInt(15, 30);
+        state.xp += passiveXp;
+        addFeed(`${dateStr} (${weekdayName}) — Sem roda hoje em ${state.stateUF}. Você treinou flow em casa (+${passiveXp} EXP).`);
+      }
+
+      saveActiveCareer();
+      renderAllUI();
+    }
+
+    function pickDailyBattleOpportunity() {
+      if (Math.random() < 0.28) return null;
+
+      const maxAttr = getMaxAttributeValue();
+      const isSaturday = state.dayOfWeek === 6;
+      const stateFamousPool = (STATE_FAMOUS_BATTLES[state.stateUF] || []).filter(b => {
+        if (b.saturdayOnly && !isSaturday) return false;
+        return maxAttr >= b.minAttr && state.xp >= b.minXp && state.followers >= b.minFollowers;
+      });
+
+      const isDuoMode = Boolean(state.partnerMc) && Math.random() < 0.42;
+
+      if (stateFamousPool.length > 0 && Math.random() < 0.55) {
+        const picked = stateFamousPool[randInt(0, stateFamousPool.length - 1)];
+        return {
+          id: picked.id,
+          title: `${picked.name}${isDuoMode ? " — Edição Duplas" : ""}`,
+          badge: isDuoMode ? "Batalha Famosa • Dupla" : "Batalha Famosa • Solo",
+          tier: "famous",
+          mode: isDuoMode ? "duo" : "solo",
+          bracketSize: picked.bracketSize,
+          prize: isDuoMode ? Math.round(picked.prize * 1.25) : picked.prize,
+          xpReward: picked.xpReward,
+          ligaPts: picked.ligaPts,
+          stateUF: state.stateUF,
+          desc: `Edição oficial em ${state.stateUF} (${picked.bracketSize} ${isDuoMode ? "duplas" : "MCs"}).`
+        };
+      }
+
+      const localRodas = [
+        `Roda da Praça de ${state.stateUF}`,
+        `Batalha da Estação (${state.stateUF})`,
+        `Cypher do Centro (${state.stateUF})`,
+        `Roda da Pista (${state.stateUF})`,
+        `Batalha do Viaduto Local (${state.stateUF})`
+      ];
+      const titleBase = localRodas[randInt(0, localRodas.length - 1)];
+      return {
+        id: "underground_local",
+        title: `${titleBase}${isDuoMode ? " (Duplas)" : ""}`,
+        badge: isDuoMode ? "Underground Pequena • Dupla (Sem Pts Liga)" : "Underground Pequena • Solo (Sem Pts Liga)",
+        tier: "underground",
+        mode: isDuoMode ? "duo" : "solo",
+        bracketSize: 8,
+        prize: isDuoMode ? 140 : 90,
+        xpReward: 110,
+        ligaPts: 0,
+        stateUF: state.stateUF,
+        desc: `Roda underground local em ${state.stateUF} (chave de 8). Oponentes da cena local — sem pontos na Liga Central.`
+      };
+    }
+
+    // =========================================================================
+    // TREINO, FECHAR DUPLA E VIAGEM
+    // =========================================================================
+    function doTraining() {
+      if (!state) return;
+      if (state.xp < 200 || state.money < 50) {
+        showToast("Você precisa de pelo menos 200 EXP e R$ 50,00 para treinar!");
+        return;
+      }
+
+      state.xp -= 200;
+      state.money -= 50;
+
+      const attrObj = ATTRIBUTES[randInt(0, ATTRIBUTES.length - 1)];
+      const gain = randInt(2, 4);
+      state.attributes[attrObj.key] = Math.min(ATTR_MAX, state.attributes[attrObj.key] + gain);
+
+      addFeed(`${getCurrentDateStr()} — Treino concluído (-200 EXP, -R$ 50): +${gain} em ${attrObj.label}!`);
+      showToast(`Treino concluído! +${gain} em ${attrObj.label}.`);
+      saveActiveCareer();
+      renderAllUI();
+    }
+
+    function openCloseDuoModal() {
+      if (!state) return;
+      if (state.xp < 2000) {
+        showToast("Você precisa atingir 2.000 EXP para desbloquear Fechar Dupla!");
+        return;
+      }
+
+      const listEl = document.getElementById("duo-famous-list");
+      listEl.innerHTML = FAMOUS_100_MCS.map(mc => {
+        const isCurrent = state.partnerMc === mc.name;
+        return `
+          <div class="p-3 rounded-2xl bg-streetpanel border ${isCurrent ? "border-emerald-400" : "border-streetborder"} flex items-center justify-between gap-2">
+            <div>
+              <div class="font-extrabold text-white text-xs sm:text-sm">${mc.name} <span class="text-[11px] font-mono text-neoncyan">(${mc.uf})</span></div>
+              <div class="text-[11px] text-slate-300">Força na cena: ${mc.power}/100</div>
+            </div>
+            <button
+              type="button"
+              onclick="tryCloseDuoWithMC('${mc.name.replace(/'/g, "\\'")}')"
+              class="px-3 py-1.5 rounded-xl text-xs font-extrabold transition cursor-pointer ${
+                isCurrent
+                  ? "bg-emerald-500/20 text-emerald-300 border border-emerald-400/40"
+                  : "bg-gold hover:bg-goldlight text-streetbg"
+              }"
+            >
+              ${isCurrent ? "Dupla Atual" : "Chamar (R$ 1.000)"}
+            </button>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("duo-modal").classList.remove("hidden");
+    }
+
+    function closeDuoModal() {
+      document.getElementById("duo-modal").classList.add("hidden");
+    }
+
+    function tryCloseDuoWithMC(mcName) {
+      if (!state) return;
+      if (state.xp < 2000) {
+        showToast("Requer 2.000 EXP!");
+        return;
+      }
+      if (state.money < 1000) {
+        showToast("Você precisa de R$ 1.000,00 para fechar dupla!");
+        return;
+      }
+
+      state.money -= 1000;
+      const accepted = Math.random() < 0.7;
+
+      if (accepted) {
+        state.partnerMc = mcName;
+        addFeed(`${getCurrentDateStr()} — ${mcName} ACEITOU fechar dupla fixa com ${state.vulgo}! (-R$ 1.000)`);
+        addWhatsAppMessage({
+          from: mcName,
+          role: "Dupla Fechada",
+          text: `Fechado, ${state.vulgo}! Bora amassar nas batalhas de dupla juntos!`
+        });
+        showToast(`${mcName} aceitou fechar dupla com você!`);
+        closeDuoModal();
+      } else {
+        addFeed(`${getCurrentDateStr()} — ${mcName} negou o convite de dupla no momento (-R$ 1.000).`);
+        showToast(`${mcName} negou desta vez (30% de chance). Tente outro MC ou tente novamente!`);
+      }
+
+      saveActiveCareer();
+      renderAllUI();
+    }
+
+    function openTravelModal() {
+      if (!state) return;
+      const listEl = document.getElementById("travel-destinations-list");
+      listEl.innerHTML = TRAVEL_STATES.map(dest => {
+        const isHere = state.stateUF === dest.uf;
+        return `
+          <div class="p-3.5 rounded-2xl bg-streetpanel border ${isHere ? "border-neoncyan" : "border-streetborder"} flex flex-col justify-between gap-2">
+            <div>
+              <div class="font-extrabold text-white text-sm">${dest.name}</div>
+              <p class="text-xs text-slate-300 mt-0.5">${dest.desc}</p>
+            </div>
+            <button
+              type="button"
+              ${isHere ? "disabled" : ""}
+              onclick="travelToState('${dest.uf}', ${dest.cost})"
+              class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition ${
+                isHere
+                  ? "bg-neoncyan/20 text-neoncyan cursor-default"
+                  : "bg-gold hover:bg-goldlight text-streetbg cursor-pointer"
+              }"
+            >
+              ${isHere ? "Você está aqui" : `Viajar (${formatMoney(dest.cost)})`}
+            </button>
+          </div>
+        `;
+      }).join("");
+      document.getElementById("travel-modal").classList.remove("hidden");
+    }
+
+    function closeTravelModal() {
+      document.getElementById("travel-modal").classList.add("hidden");
+    }
+
+    function travelToState(targetUF, cost) {
+      if (!state) return;
+      if (state.money < cost) {
+        showToast(`Saldo insuficiente! Você precisa de ${formatMoney(cost)} para viajar.`);
+        return;
+      }
+      state.money -= cost;
+      state.stateUF = targetUF;
+      state.currentOpportunity = null;
+      addFeed(`${getCurrentDateStr()} — ${state.vulgo} viajou para ${targetUF} (-${formatMoney(cost)}).`);
+      closeTravelModal();
+      saveActiveCareer();
+      renderAllUI();
+      showToast(`Você chegou em ${targetUF}! Agora apenas batalhas deste estado aparecem.`);
+    }
+
+    // =========================================================================
+    // TORNEIO, CHAVE COMPLETA SEM REPETIÇÃO E RIMA FATALITY EQUILIBRADA
+    // =========================================================================
+    function skipBattleOpportunity() {
+      if (!state) return;
+      state.currentOpportunity = null;
+      saveActiveCareer();
+      renderAllUI();
+    }
+
+    function canPlayerFaceFamousMCs(tier) {
+      if (tier !== "underground") return true;
+      const maxAttr = getMaxAttributeValue();
+      const totalAttr = getTotalAttributeSum();
+      return maxAttr >= 50 || totalAttr >= 150 || state.xp >= 650 || state.followers >= 650;
+    }
+
+    function isFamousRosterName(mcName) {
+      const target = String(mcName || "").trim().toLowerCase();
+      if (!target) return false;
+      const famousSet = new Set([
+        ...FAMOUS_100_MCS.map(m => String(m.name || "").trim().toLowerCase()),
+        ...ACTIVE_2026_MCS.map(m => String(m.name || "").trim().toLowerCase()),
+        ...LIGA_CENTRAL_105_MCS.map(m => String(m.name || "").trim().toLowerCase())
+      ]);
+      return famousSet.has(target);
+    }
+
+    function pickUniqueFamousMC(excludeNames = [], filterUF = null) {
+      let pool = FAMOUS_100_MCS.filter(m => !excludeNames.includes(m.name));
+      if (filterUF) {
+        const ufPool = pool.filter(m => m.uf === filterUF);
+        if (ufPool.length > 0) pool = ufPool;
+      }
+      const nonRecent = pool.filter(m => !state.usedFamousMcs.includes(m.name));
+      const finalPool = nonRecent.length > 0 ? nonRecent : pool;
+      const picked = finalPool[randInt(0, finalPool.length - 1)] || { name: "Jotapê", uf: "SP", power: 88 };
+
+      state.usedFamousMcs.push(picked.name);
+      if (state.usedFamousMcs.length > 35) state.usedFamousMcs.shift();
+      return picked;
+    }
+
+    function pickUniqueUndergroundMC(excludeNames = []) {
+      const basePool = (UNDERGROUND_MCS_BY_UF[state.stateUF] || UNDERGROUND_MCS_BY_UF.DEFAULT)
+        .filter(n => !isFamousRosterName(n));
+      const safeBasePool = basePool.length > 0 ? basePool : UNDERGROUND_MCS_BY_UF.DEFAULT;
+      const shuffled = [...safeBasePool];
+      for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+      }
+      const available = shuffled.filter(n => !excludeNames.includes(n) && !isFamousRosterName(n));
+      if (available.length > 0) {
+        return { name: available[0], power: randInt(12, 36) };
+      }
+
+      const fallbackPrefixes = ["Calibre", "Pulso", "Faísca", "Eco", "Gume", "Prisma", "Vértice", "Ponto Zero", "Nó", "Impacto"];
+      for (const prefix of fallbackPrefixes) {
+        for (const baseName of shuffled) {
+          const cleanBase = baseName.replace(/^MC\s+/i, "");
+          const candidate = `MC ${prefix} ${cleanBase}`;
+          if (!excludeNames.includes(candidate) && !isFamousRosterName(candidate)) {
+            return { name: candidate, power: randInt(14, 38) };
+          }
+        }
+      }
+
+      let idx = 1;
+      while (excludeNames.includes(`MC ${state.stateUF} #${idx}`)) {
+        idx += 1;
+      }
+      return { name: `MC ${state.stateUF} #${idx}`, power: randInt(12, 36) };
+    }
+
+    function buildOpponentEntry(tier, mode, usedNames, filterUF = null) {
+      const allowFamous = tier !== "underground" && canPlayerFaceFamousMCs(tier);
+      const pickOne = () => {
+        if (allowFamous) {
+          const mc = pickUniqueFamousMC(usedNames, filterUF);
+          usedNames.push(mc.name);
+          const powerScale = tier === "nacional" || tier === "special_trio" ? randInt(72, 96) : randInt(48, 86);
+          return { name: mc.name, power: powerScale };
+        } else {
+          const mc = pickUniqueUndergroundMC(usedNames);
+          usedNames.push(mc.name);
+          return mc;
+        }
+      };
+
+      if (mode === "duo") {
+        const m1 = pickOne();
+        const m2 = pickOne();
+        return {
+          name: `${m1.name} & ${m2.name}`,
+          members: [m1.name, m2.name],
+          power: Math.round((m1.power + m2.power) / 2),
+          strongAttr: ATTRIBUTES[randInt(0, ATTRIBUTES.length - 1)].label
+        };
+      }
+
+      if (mode === "trio") {
+        const m1 = pickOne();
+        const m2 = pickOne();
+        const m3 = pickOne();
+        return {
+          name: `${m1.name}, ${m2.name} & ${m3.name}`,
+          members: [m1.name, m2.name, m3.name],
+          power: Math.round((m1.power + m2.power + m3.power) / 3),
+          strongAttr: ATTRIBUTES[randInt(0, ATTRIBUTES.length - 1)].label
+        };
+      }
+
+      const m1 = pickOne();
+      return {
+        name: m1.name,
+        members: [m1.name],
+        power: m1.power,
+        strongAttr: ATTRIBUTES[randInt(0, ATTRIBUTES.length - 1)].label
+      };
+    }
+
+    function enterBattleWithVulgo() {
+      if (!state || !state.currentOpportunity) return;
+
+      const typedVulgo = document.getElementById("battle-vulgo-input").value.trim();
+      if (typedVulgo) {
+        state.vulgo = typedVulgo;
+      }
+
+      const opp = state.currentOpportunity;
+      if (opp.mode === "duo" && !state.partnerMc) {
+        const autoPartner = canPlayerFaceFamousMCs(opp.tier)
+          ? pickUniqueFamousMC([state.vulgo]).name
+          : pickUniqueUndergroundMC([state.vulgo]).name;
+        state.partnerMc = autoPartner;
+        showToast(`${autoPartner} fechou dupla provisória para esta batalha!`);
+      }
+
+      if (opp.mode === "trio" && state.trioPartners.length < 2) {
+        const p1 = pickUniqueFamousMC([state.vulgo]).name;
+        const p2 = pickUniqueFamousMC([state.vulgo, p1]).name;
+        state.trioPartners = [p1, p2];
+      }
+
+      const playerTeamName =
+        opp.mode === "trio"
+          ? `${state.vulgo}, ${state.trioPartners[0]} & ${state.trioPartners[1]}`
+          : opp.mode === "duo"
+          ? `${state.vulgo} & ${state.partnerMc}`
+          : state.vulgo;
+
+      const usedNames = [state.vulgo];
+      if (state.partnerMc) usedNames.push(state.partnerMc);
+      state.trioPartners.forEach(p => usedNames.push(p));
+
+      const filterUF = opp.tier === "estadual" ? state.stateUF : null;
+      const totalSlots = opp.bracketSize || 8;
+      const competitors = [{ id: "player", name: playerTeamName, isPlayer: true, power: 50 }];
+
+      for (let i = 1; i < totalSlots; i++) {
+        const entry = buildOpponentEntry(opp.tier, opp.mode, usedNames, filterUF);
+        competitors.push({
+          id: "opp_" + i,
+          name: entry.name,
+          members: entry.members,
+          power: entry.power,
+          strongAttr: entry.strongAttr,
+          isPlayer: false
+        });
+      }
+
+      const firstOpponent = competitors[1];
+      const isBo5 = opp.tier === "special_trio";
+
+      state.activeTournament = {
+        ...opp,
+        playerTeamName,
+        competitors,
+        roundIndex: 0,
+        playerWins: 0,
+        oppWins: 0,
+        roundsToWin: isBo5 ? 3 : 2,
+        currentOpponent: firstOpponent,
+        duoThirdRoundFighter: "player",
+        logs: [
+          `${getPhaseLabel(totalSlots)} — Chave iniciada! Seu confronto atual é contra ${firstOpponent.name}.`
+        ]
+      };
+
+      state.currentOpportunity = null;
+      saveActiveCareer();
+      renderAllUI();
+    }
+
+    function getPhaseLabel(remainingCount) {
+      if (remainingCount <= 2) return "Final";
+      if (remainingCount <= 4) return "Semifinal";
+      if (remainingCount <= 8) return "Quartas de Final";
+      if (remainingCount <= 16) return "2ª Fase";
+      return "1ª Fase";
+    }
+
+    function getOrderedTournamentPhases(bracketSize) {
+      const stages = [];
+      let size = bracketSize || 8;
+      while (size >= 2) {
+        stages.push(getPhaseLabel(size));
+        size = Math.floor(size / 2);
+      }
+      return stages;
+    }
+
+    function selectDuoThirdRoundFighter(who) {
+      if (!state || !state.activeTournament) return;
+      state.activeTournament.duoThirdRoundFighter = who;
+      saveActiveCareer();
+      renderAllUI();
+    }
+
+    function evaluateRimaFatality(diff) {
+      const punch = state.attributes.punchline || 0;
+      const dic = state.attributes.diccao || 0;
+      const met = state.attributes.metrica || 0;
+      const vocab = state.attributes.vocabulario || 0;
+
+      const techAvg = (punch + dic + met + vocab) / 4;
+      let chance = 0.24;
+
+      if (diff >= 6) chance += 0.14;
+      else if (diff >= 0) chance += 0.08;
+      else if (diff >= -6) chance += 0.03;
+
+      if (techAvg >= 12) chance += 0.05;
+      if (techAvg >= 30) chance += 0.07;
+      if (techAvg >= 60) chance += 0.06;
+
+      chance = Math.min(0.52, Math.max(0.18, chance));
+      return Math.random() < chance;
+    }
+
+    function simulateCurrentMatchup() {
+      if (!state || !state.activeTournament) return;
+      const t = state.activeTournament;
+      const opp = t.currentOpponent;
+
+      const avgAttr = getTotalAttributeSum() / ATTRIBUTES.length;
+      const xpBonus = Math.min(25, Math.floor(state.xp / 250));
+      let playerEffectivePower = Math.min(98, 18 + avgAttr * 0.65 + xpBonus);
+
+      if (t.mode === "duo" && t.playerWins === 1 && t.oppWins === 1) {
+        if (t.duoThirdRoundFighter === "partner") {
+          playerEffectivePower = Math.max(playerEffectivePower, 72);
+        }
+      }
+
+      const diff = playerEffectivePower - opp.power;
+      const winProb = Math.max(0.18, Math.min(0.86, 0.52 + diff * 0.0085));
+      const playerWonRound = Math.random() < winProb;
+
+      if (playerWonRound) {
+        t.playerWins += 1;
+
+        if (evaluateRimaFatality(diff)) {
+          t.playerWins = t.roundsToWin;
+          state.freePoints += 4;
+          state.xp += 60;
+          state.followers += 45;
+          t.logs.push(
+            `🔥 RIMA FATALITY! ${t.playerTeamName} encaixou uma sequência cirúrgica com Punchline, Dicção e Métrica contra ${opp.name}! Nocaute imediato (+4 pts de atributo)!`
+          );
+          showToast("RIMA FATALITY! Nocaute difícil e merecido (+4 pts de atributo)!");
+        } else {
+          t.logs.push(
+            `✅ Round vencido por ${t.playerTeamName} contra ${opp.name}! Placar: ${t.playerWins} x ${t.oppWins}.`
+          );
+        }
+      } else {
+        t.oppWins += 1;
+        const sortedWeak = [...ATTRIBUTES]
+          .sort((a, b) => (state.attributes[a.key] || 0) - (state.attributes[b.key] || 0))
+          .slice(0, 2)
+          .map(a => a.label);
+        t.logs.push(
+          `❌ Round para ${opp.name} (${t.playerWins} x ${t.oppWins}). Faltou mais firmeza em: ${sortedWeak.join(" e ")}.`
+        );
+      }
+
+      if (t.playerWins >= t.roundsToWin) {
+        state.ligaWins += 1;
+        const eligibleForLiga = isLigaEligibleBattle(t.title, t.tier);
+
+        if (t.roundsToWin === 2 && t.oppWins === 0) {
+          state.freePoints += 2;
+          if (eligibleForLiga) {
+            state.ligaTwolalas += 1;
+            state.ligaPoints += 1;
+            t.logs.push(`⚡ TWOLALA (2x0)! +2 pontos livres de atributo e +1 pt bônus na Liga Central (batalha famosa)!`);
+          } else {
+            t.logs.push(`⚡ TWOLALA (2x0)! +2 pontos livres de atributo (roda comum não pontua na Liga Central).`);
+          }
+        }
+
+        const nextRoundCompetitors = [t.competitors[0]];
+        for (let i = 2; i < t.competitors.length; i += 2) {
+          const cA = t.competitors[i];
+          const cB = t.competitors[i + 1];
+          if (!cB) {
+            nextRoundCompetitors.push(cA);
+          } else {
+            const probA = 0.5 + ((cA.power || 50) - (cB.power || 50)) * 0.008;
+            nextRoundCompetitors.push(Math.random() < Math.max(0.2, Math.min(0.8, probA)) ? cA : cB);
+          }
+        }
+
+        if (nextRoundCompetitors.length <= 1) {
+          handleTournamentChampion(t);
+        } else {
+          t.competitors = nextRoundCompetitors;
+          t.roundIndex += 1;
+          t.playerWins = 0;
+          t.oppWins = 0;
+          t.currentOpponent = t.competitors[1];
+          t.logs.push(
+            `🏆 Avançou para a ${getPhaseLabel(t.competitors.length)}! Você vai batalhar contra ${t.currentOpponent.name}.`
+          );
+        }
+      } else if (t.oppWins >= t.roundsToWin) {
+        handleTournamentEliminated(t);
+      }
+
+      saveActiveCareer();
+      renderAllUI();
+    }
+
+    function handleTournamentChampion(t) {
+      state.money += t.prize;
+      state.xp += t.xpReward;
+      const eligibleForLiga = isLigaEligibleBattle(t.title, t.tier);
+      const earnedLigaPts = eligibleForLiga ? Number(t.ligaPts || 2) : 0;
+      if (earnedLigaPts > 0) {
+        state.ligaPoints += earnedLigaPts;
+      }
+      const followersGain = Math.round(t.xpReward * 0.65);
+      state.followers += followersGain;
+
+      const titleFull = `${t.title} (${state.year})`;
+      state.titles.unshift(titleFull);
+
+      if (t.id === "bda_normal") {
+        state.yearlyStats.bdaWins += 1;
+      }
+      if (t.id === "bda_aniversario_trio") {
+        state.yearlyStats.bdaAnniversaryPlayed = true;
+      }
+      if (t.id === "seletiva_cpbmc") {
+        state.yearlyStats.seletivaDone = true;
+        state.yearlyStats.regionalDone = false;
+      }
+      if (t.id === "regional_cpbmc") {
+        state.yearlyStats.regionalDone = true;
+        state.yearlyStats.estadualQualified = true;
+        showToast(`Classificado ao Estadual de ${state.stateUF} em Novembro!`);
+      }
+      if (t.id === "estadual_cpbmc") {
+        state.yearlyStats.estadualDone = true;
+        state.yearlyStats.nacionalQualified = true;
+        showToast(`PARABÉNS ESTÁ CLASSIFICADO AO NACIONAL DE ${state.year}!`);
+      }
+      if (t.id === "nacional_bh") {
+        state.yearlyStats.nacionalDone = true;
+      }
+
+      addFeed(
+        `${getCurrentDateStr()} — CAMPEÃO! ${t.playerTeamName} venceu ${titleFull} (+${formatMoney(t.prize)}, +${t.xpReward} EXP${
+          earnedLigaPts > 0 ? `, +${earnedLigaPts} pts Liga Central` : ", sem pontos na Liga Central por ser roda comum"
+        }, +${followersGain} seguidores)!`
+      );
+      addSocialPost(
+        "@cena_freestyle",
+        `CAMPEÃO! ${t.playerTeamName} levou o título de ${titleFull}! Respeita a caminhada!`,
+        randInt(80, 950)
+      );
+
+      if (t.tier !== "underground") {
+        const sender = FAMOUS_100_MCS[randInt(0, 25)].name;
+        addWhatsAppMessage({
+          from: sender,
+          role: "MC da Cena",
+          text: `Parabéns pelo título na ${t.title}, ${state.vulgo}! Tá rimando muito, continua nessa pegada!`
+        });
+      }
+
+      state.activeTournament = null;
+      showToast(`CAMPEÃO de ${titleFull}!`);
+    }
+
+    function handleTournamentEliminated(t) {
+      const consolXp = Math.round(t.xpReward * 0.25);
+      state.xp += consolXp;
+      state.followers += 15;
+
+      if (t.id === "seletiva_cpbmc") {
+        state.yearlyStats.seletivaDone = true;
+      }
+      if (t.id === "regional_cpbmc") {
+        state.yearlyStats.regionalDone = true;
+      }
+      if (t.id === "estadual_cpbmc") {
+        state.yearlyStats.estadualDone = true;
+      }
+      if (t.id === "nacional_bh") {
+        state.yearlyStats.nacionalDone = true;
+      }
+      if (t.id === "bda_aniversario_trio") {
+        state.yearlyStats.bdaAnniversaryPlayed = true;
+      }
+
+      addFeed(
+        `${getCurrentDateStr()} — Eliminado na ${getPhaseLabel(t.competitors.length)} de ${t.title} por ${t.currentOpponent.name} (+${consolXp} EXP).`
+      );
+      showToast(`Eliminado por ${t.currentOpponent.name}. Bora treinar e voltar mais forte!`);
+      state.activeTournament = null;
+    }
+
+    // =========================================================================
+    // ALOCAÇÃO DE PONTOS, APOSENTADORIA E CARREIRAS SALVAS
+    // =========================================================================
+    function allocateAttributePoint(attrKey, amount = 1) {
+      if (!state || state.freePoints <= 0) return;
+      if (state.attributes[attrKey] >= ATTR_MAX) {
+        showToast("Este atributo já atingiu o limite máximo de 1.000!");
+        return;
+      }
+      const roomInAttr = ATTR_MAX - state.attributes[attrKey];
+      const step = Math.min(amount, state.freePoints, roomInAttr);
+      if (step <= 0) return;
+      state.attributes[attrKey] += step;
+      state.freePoints -= step;
+      saveActiveCareer();
+      renderAllUI();
+    }
+
+    function openRetireModal() {
+      if (!state) return;
+      const big4 = checkBigFourCompleted();
+      const statusEl = document.getElementById("retire-big-four-status");
+      statusEl.innerHTML = big4
+        ? `✅ <strong>Big Four Conquistado!</strong> Você já venceu Nacional, Aniversário BDA, Estadual e Batalha da Aldeia. Sua aposentadoria entrará como Lenda!`
+        : `ℹ️ Status Big Four: você ainda não completou todos os 4 grandes títulos (Nacional, Aniversário BDA, Estadual e BDA), mas já pode aposentar e salvar esta carreira.`;
+
+      document.getElementById("retire-modal").classList.remove("hidden");
+    }
+
+    function closeRetireModal() {
+      document.getElementById("retire-modal").classList.add("hidden");
+    }
+
+    function confirmRetirement(choice) {
+      if (!state) return;
+      const retiredList = getRetiredCareers();
+      retiredList.unshift({
+        vulgo: state.vulgo,
+        name: state.name,
+        age: state.age,
+        homeCity: state.homeCity,
+        homeUF: state.homeUF,
+        inspirationName: state.inspirationName,
+        xp: state.xp,
+        money: state.money,
+        followers: state.followers,
+        titles: state.titles,
+        retirementPath: choice,
+        bigFour: checkBigFourCompleted(),
+        retiredAt: getCurrentDateStr()
+      });
+      saveRetiredCareers(retiredList);
+      closeRetireModal();
+      showToast(`Carreira de ${state.vulgo} aposentada (${choice}) e salva!`);
+      resetToSetup();
+    }
+
+    function openSavedCareersModal() {
+      const list = getRetiredCareers();
+      const container = document.getElementById("saved-careers-list");
+      if (list.length === 0) {
+        container.innerHTML = `<p class="text-slate-300">Nenhuma carreira aposentada ainda. Aposente uma carreira para salvá-la aqui.</p>`;
+      } else {
+        container.innerHTML = list.map((c, idx) => `
+          <div class="p-4 rounded-2xl bg-streetpanel border border-streetborder space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="font-extrabold text-goldlight text-sm">#${idx + 1} • ${c.vulgo} (${c.homeCity} - ${c.homeUF})</span>
+              <span class="text-[11px] font-mono text-neoncyan">${c.retiredAt}</span>
+            </div>
+            <div class="text-xs text-slate-200">
+              Pós-carreira: <strong>${c.retirementPath}</strong> • ${c.xp} EXP • ${c.followers} seguidores
+            </div>
+            <div class="text-[11px] text-amber-200">
+              Títulos (${c.titles.length}): ${c.titles.length > 0 ? c.titles.join(", ") : "Nenhum título registrado"}
+            </div>
+          </div>
+        `).join("");
+      }
+      document.getElementById("saved-modal").classList.remove("hidden");
+    }
+
+    function closeSavedCareersModal() {
+      document.getElementById("saved-modal").classList.add("hidden");
+    }
+
+    function chooseBdaTrioPartner(mcName) {
+      if (!state) return;
+      if (state.trioPartners.includes(mcName)) {
+        state.trioPartners = state.trioPartners.filter(n => n !== mcName);
+      } else {
+        if (state.trioPartners.length >= 2) {
+          state.trioPartners.shift();
+        }
+        state.trioPartners.push(mcName);
+      }
+      saveActiveCareer();
+      renderAllUI();
+    }
+
+    // =========================================================================
+    // RENDERIZAÇÃO COMPLETA DA INTERFACE
+    // =========================================================================
+    function switchCareerTab(tabName) {
+      activeTab = tabName;
+      document.querySelectorAll(".career-tab").forEach(btn => {
+        const isCurrent = btn.getAttribute("data-tab") === tabName;
+        btn.className = isCurrent
+          ? "career-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-gold text-streetbg cursor-pointer"
+          : "career-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-streetpanel text-slate-200 hover:text-white cursor-pointer";
+      });
+
+      ["liga", "whatsapp", "social", "events", "feed"].forEach(t => {
+        const panel = document.getElementById(`tab-panel-${t}`);
+        if (panel) panel.classList.toggle("hidden", t !== tabName);
+      });
+    }
+
+    function renderAllUI() {
+      if (!state) return;
+
+      const ligaPos = getPlayerLigaPosition();
+      const isUnranked = Number(state.ligaPoints || 0) <= 0 && Number(state.ligaWins || 0) <= 0;
+
+      document.getElementById("hud-vulgo").textContent = state.vulgo;
+      document.getElementById("hud-location").textContent = `(${state.stateUF} • ${state.age} anos)`;
+      document.getElementById("hud-xp").textContent = `${state.xp.toLocaleString("pt-BR")} EXP`;
+      document.getElementById("hud-money").textContent = formatMoney(state.money);
+      document.getElementById("hud-liga").textContent = isUnranked
+        ? `${state.ligaPoints} pts (Fora Top 105)`
+        : `${state.ligaPoints} pts (#${ligaPos})`;
+      document.getElementById("hud-calendar").textContent = getCurrentDateStr();
+
+      const retiredCount = getRetiredCareers().length;
+      document.getElementById("header-saved-count").textContent = String(retiredCount);
+
+      document.getElementById("day-weekday").textContent = WEEKDAYS_PT[state.dayOfWeek];
+      document.getElementById("day-season-tag").textContent = `Temporada ${state.year}`;
+      document.getElementById("day-insp-tag").textContent = `Inspiração: ${state.inspirationName}`;
+      document.getElementById("day-partner-tag").textContent = `Parceiro Fixo: ${state.partnerMc || "Nenhum"}`;
+      document.getElementById("social-followers-mini").textContent = `${state.followers.toLocaleString("pt-BR")} seguidores`;
+
+      const qualBanner = document.getElementById("nacional-qualified-banner");
+      if (state.yearlyStats.nacionalQualified) {
+        qualBanner.classList.remove("hidden");
+        document.getElementById("nacional-qualified-year").textContent = String(state.year);
+      } else {
+        qualBanner.classList.add("hidden");
+      }
+
+      const oppBox = document.getElementById("battle-opportunity-box");
+      if (state.currentOpportunity && !state.activeTournament) {
+        const opp = state.currentOpportunity;
+        oppBox.classList.remove("hidden");
+        document.getElementById("opp-badge").textContent = opp.badge;
+        document.getElementById("opp-bracket-info").textContent = `Chave de ${opp.bracketSize} ${opp.mode === "trio" ? "trios" : opp.mode === "duo" ? "duplas" : "MCs"}`;
+        document.getElementById("opp-prize-info").textContent = `Premiação: ${formatMoney(opp.prize)}`;
+        document.getElementById("opp-title").textContent = opp.title;
+        document.getElementById("opp-desc").textContent = opp.desc;
+        const vulgoInput = document.getElementById("battle-vulgo-input");
+        if (!vulgoInput.value) vulgoInput.value = state.vulgo;
+      } else {
+        oppBox.classList.add("hidden");
+      }
+
+      const arenaBox = document.getElementById("battle-arena-box");
+      if (state.activeTournament) {
+        const t = state.activeTournament;
+        arenaBox.classList.remove("hidden");
+        const currentPhaseName = getPhaseLabel(t.competitors.length);
+        document.getElementById("arena-battle-name").textContent = t.title;
+        document.getElementById("arena-stage-title").textContent = `${currentPhaseName} — ${t.competitors.length} na chave`;
+        document.getElementById("arena-score").textContent = `Placar: ${t.playerWins} x ${t.oppWins}`;
+        document.getElementById("arena-format-tag").textContent =
+          t.roundsToWin === 3 ? "Melhor de 5 (3 vence)" : "Melhor de 3 (2 vence)";
+
+        document.getElementById("arena-player-name").textContent = t.playerTeamName;
+        document.getElementById("arena-player-strong").textContent = `Ponto mais forte: ${getStrongestAttributeLabel(state.attributes)}`;
+        document.getElementById("arena-opp-name").textContent = t.currentOpponent.name;
+        document.getElementById("arena-opp-strong").textContent = `Ponto mais forte: ${t.currentOpponent.strongAttr || "Punchline"}`;
+
+        const phases = getOrderedTournamentPhases(t.bracketSize || t.competitors.length);
+        const stripEl = document.getElementById("arena-bracket-strip");
+        stripEl.innerHTML = phases
+          .map(stageName => {
+            const isCurrent = stageName === currentPhaseName;
+            return `<span class="px-2.5 py-1 rounded-lg ${
+              isCurrent
+                ? "bg-gold text-streetbg font-bold"
+                : "bg-streetpanel text-slate-300 border border-streetborder/70"
+            }">${stageName}</span>`;
+          })
+          .join("");
+
+        const logBox = document.getElementById("arena-round-log");
+        logBox.innerHTML = t.logs.map(l => `<p class="text-slate-100 leading-relaxed">${l}</p>`).join("");
+        logBox.scrollTop = logBox.scrollHeight;
+
+        const duoTieBox = document.getElementById("duo-tiebreaker-box");
+        if (t.mode === "duo" && t.playerWins === 1 && t.oppWins === 1) {
+          duoTieBox.classList.remove("hidden");
+          const btnP = document.getElementById("btn-duo-pick-player");
+          const btnM = document.getElementById("btn-duo-pick-partner");
+          btnP.textContent = `${state.vulgo} (Você)`;
+          btnM.textContent = `${state.partnerMc} (Parceiro)`;
+          btnP.className = `px-3.5 py-2 rounded-xl text-xs font-extrabold border transition cursor-pointer ${
+            t.duoThirdRoundFighter === "player" ? "bg-neoncyan text-streetbg border-neoncyan" : "bg-streetpanel text-white border-streetborder"
+          }`;
+          btnM.className = `px-3.5 py-2 rounded-xl text-xs font-extrabold border transition cursor-pointer ${
+            t.duoThirdRoundFighter === "partner" ? "bg-neoncyan text-streetbg border-neoncyan" : "bg-streetpanel text-white border-streetborder"
+          }`;
+        } else {
+          duoTieBox.classList.add("hidden");
+        }
+      } else {
+        arenaBox.classList.add("hidden");
+      }
+
+      document.getElementById("free-points-badge").textContent = `${state.freePoints} pts livres`;
+      const attrListEl = document.getElementById("attributes-list");
+      attrListEl.innerHTML = ATTRIBUTES.map(attr => {
+        const val = state.attributes[attr.key] || 0;
+        const pct = Math.min(100, (val / ATTR_MAX) * 100);
+        const canAdd = state.freePoints > 0 && val < ATTR_MAX;
+        const canAddFive = state.freePoints >= 5 && val < ATTR_MAX;
+        return `
+          <div class="p-3 rounded-2xl bg-streetpanel/90 border border-streetborder space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-xs sm:text-sm text-white">${attr.label}</span>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <span class="font-mono text-xs sm:text-sm font-bold text-goldlight">${val} / ${ATTR_MAX}</span>
+                ${
+                  canAddFive
+                    ? `<button type="button" onclick="allocateAttributePoint('${attr.key}', 5)" class="px-2 h-7 rounded-lg bg-neoncyan hover:bg-cyan-300 text-streetbg font-black text-xs cursor-pointer">+5 Pontos</button>`
+                    : ""
+                }
+                ${
+                  canAdd
+                    ? `<button type="button" onclick="allocateAttributePoint('${attr.key}', 1)" class="w-7 h-7 rounded-lg bg-gold hover:bg-goldlight text-streetbg font-black text-sm cursor-pointer">+</button>`
+                    : ""
+                }
+              </div>
+            </div>
+            <div class="w-full h-2 rounded-full bg-streetbg overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-gold to-neoncyan rounded-full transition-all" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("tab-panel-liga").innerHTML = renderLigaRankingContent();
+
+      document.getElementById("tab-wa-count").textContent = String(state.whatsappMessages.length);
+      const waPanel = document.getElementById("tab-panel-whatsapp");
+      waPanel.innerHTML = state.whatsappMessages.map(msg => {
+        let extraHtml = "";
+        if (msg.actionType === "pick_bda_trio") {
+          const topMCs = FAMOUS_100_MCS.slice(0, 14);
+          extraHtml = `
+            <div class="mt-2 pt-2 border-t border-streetborder space-y-1.5">
+              <div class="text-[11px] font-bold text-goldlight">
+                Seu Trio BDA (Julho): ${state.vulgo} + ${state.trioPartners.join(" & ") || "Escolha 2 MCs abaixo"}
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                ${topMCs.map(m => {
+                  const chosen = state.trioPartners.includes(m.name);
+                  return `<button type="button" onclick="chooseBdaTrioPartner('${m.name}')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border cursor-pointer ${
+                    chosen ? "bg-emerald-500 text-streetbg border-emerald-400" : "bg-streetcard text-slate-200 border-streetborder"
+                  }">${m.name}</button>`;
+                }).join("")}
+              </div>
+            </div>
+          `;
+        }
+        return `
+          <div class="p-3.5 rounded-2xl bg-streetpanel border border-streetborder space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="font-extrabold text-xs sm:text-sm text-emerald-300">${msg.from} <span class="text-[11px] font-normal text-slate-300">• ${msg.role}</span></span>
+              <span class="font-mono text-[10px] text-slate-400">${msg.date}</span>
+            </div>
+            <p class="text-xs text-slate-100 leading-relaxed">${msg.text}</p>
+            ${extraHtml}
+          </div>
+        `;
+      }).join("");
+
+      const socialPanel = document.getElementById("tab-panel-social");
+      socialPanel.innerHTML = state.socialPosts.map(p => `
+        <div class="p-3.5 rounded-2xl bg-streetpanel border border-streetborder space-y-1">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-xs text-pink-300">${p.author}</span>
+            <span class="font-mono text-[10px] text-slate-400">${p.date}</span>
+          </div>
+          <p class="text-xs text-slate-100">${p.text}</p>
+          <div class="text-[11px] text-slate-300 font-mono">♥ ${p.likes} curtidas</div>
+        </div>
+      `).join("");
+
+      const titlesHtml = state.titles.length > 0
+        ? state.titles.map(t => `<li class="px-3 py-2 rounded-xl bg-streetpanel border border-gold/30 text-xs text-goldlight font-bold">🏆 ${t}</li>`).join("")
+        : `<li class="text-xs text-slate-300">Nenhum título conquistado ainda. Vença chaves para preencher sua estante!</li>`;
+
+      const extHtml = `
+        <div class="p-3.5 rounded-2xl bg-streetpanel border border-streetborder space-y-1.5 text-xs">
+          <div class="font-extrabold text-neoncyan">Progresso Anual (${state.year})</div>
+          <div>• Vitórias na Batalha da Aldeia no ano: <strong>${state.yearlyStats.bdaWins} / 3</strong> (para convite Aniversário Trio em Julho)</div>
+          <div>• Seletiva CPBMC (Outubro): <strong>${state.yearlyStats.seletivaDone ? "Disputada" : "Pendente"}</strong></div>
+          <div>• Regional CPBMC (Outubro): <strong>${state.yearlyStats.regionalDone ? "Disputada" : "Pendente"}</strong></div>
+          <div>• Estadual (Novembro): <strong>${state.yearlyStats.estadualQualified ? "Classificado" : "Aguardando Regional"}</strong></div>
+          <div>• Nacional BH 32 MCs (Dezembro): <strong>${state.yearlyStats.nacionalQualified ? "CLASSIFICADO" : "Aguardando Estadual"}</strong></div>
+        </div>
+      `;
+
+      document.getElementById("tab-panel-events").innerHTML = `
+        ${extHtml}
+        <div class="space-y-2 pt-1">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-slate-200">Títulos Conquistados (${state.titles.length})</div>
+          <ul class="space-y-1.5">${titlesHtml}</ul>
+        </div>
+      `;
+
+      document.getElementById("tab-panel-feed").innerHTML = state.feedLog
+        .map(line => `<div class="p-2.5 rounded-xl bg-streetpanel/80 border border-streetborder/70 text-xs text-slate-200">${line}</div>`)
+        .join("");
+
+      switchCareerTab(activeTab);
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      renderInspirationCards();
+      const savedActive = loadActiveCareer();
+      if (savedActive && savedActive.vulgo) {
+        state = savedActive;
+        enterCareerScreen();
+      }
+    });
+  </script>
+</body>
+</html>
